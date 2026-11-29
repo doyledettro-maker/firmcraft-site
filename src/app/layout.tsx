@@ -18,14 +18,14 @@ const serif = Source_Serif_4({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Firmcraft — AI Advisory and Managed Services',
-    template: '%s — Firmcraft',
+    default: 'Firmcraft | AI Advisory and Managed Services',
+    template: '%s | Firmcraft',
   },
   description:
     'Firmcraft advises business owners and executive teams on artificial intelligence and technology strategy, implements what the strategy requires, and manages it on an ongoing basis.',
   metadataBase: new URL('https://firmcraft.ai'),
   openGraph: {
-    title: 'Firmcraft — AI Advisory and Managed Services',
+    title: 'Firmcraft | AI Advisory and Managed Services',
     description:
       'Advisory, managed services, and infrastructure for organizations adopting artificial intelligence.',
     url: 'https://firmcraft.ai',
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Firmcraft — AI Advisory and Managed Services',
+    title: 'Firmcraft | AI Advisory and Managed Services',
     description:
       'Advisory, managed services, and infrastructure for organizations adopting artificial intelligence.',
   },

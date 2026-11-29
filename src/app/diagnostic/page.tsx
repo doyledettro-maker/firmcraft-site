@@ -8,12 +8,9 @@ import './diagnostic.css'
 /*
  * The AI and Systems Diagnostic: the one offer, on its own page (DRAFT, Nov 28, 2026).
  *
- * The whole page is a draft for Doyle's review. Two kinds of marker:
- *   - <Tbc>: a visible "to confirm" placeholder where the page needs Doyle's
- *     answer (how long it takes, client time, founding-client terms). Each also
- *     carries data-placeholder so the open items can be found in the HTML.
- *   - data-proposed-copy: wording written for this draft that Doyle has not
- *     approved yet (the founding-client terms section).
+ * Duration, client time, call length and founding-client terms were approved
+ * by Doyle on Nov 29, 2026. The rest of the page is still draft copy for his
+ * review; the founding-client section is marked data-proposed-copy.
  * No prices anywhere on this page.
  */
 
@@ -27,14 +24,6 @@ export const metadata: Metadata = {
     description:
       'A fixed-scope review of AI tools, spend and data exposure across your ERP and finance stack, ending with a written finding.',
   },
-}
-
-function Tbc({ id, children }: { id: string; children: React.ReactNode }) {
-  return (
-    <span className="dg-tbc" data-placeholder={id}>
-      <span className="dg-tbc-k">To confirm</span> {children}
-    </span>
-  )
 }
 
 const DELIVERABLES: { n: string; title: string; body: string }[] = [
@@ -124,8 +113,9 @@ const PROVIDES: { k: string; v: React.ReactNode }[] = [
     k: 'Time with your team',
     v: (
       <>
-        Short working sessions with the people who run the processes in scope.{' '}
-        <Tbc id="client-time">Total client time, for example hours per week and for how many weeks.</Tbc>
+        About 10 to 15 hours in total over four weeks: a 60-minute kickoff, one 60 to 90 minute
+        working session with each process owner, 30 minutes a week with the sponsor, and a 90-minute
+        walkthrough of the finding.
       </>
     ),
   },
@@ -137,8 +127,8 @@ const STEPS: { n: string; title: string; body: React.ReactNode }[] = [
     title: 'A first call',
     body: (
       <>
-        No cost and no obligation. If AI is the wrong answer, you will hear that directly.{' '}
-        <Tbc id="call-length">Call length (the homepage says 30 minutes).</Tbc>
+        Thirty minutes, with no cost and no obligation. If AI is the wrong answer, you will hear
+        that directly.
       </>
     ),
   },
@@ -152,15 +142,14 @@ const STEPS: { n: string; title: string; body: React.ReactNode }[] = [
     title: 'The work',
     body: (
       <>
-        Inventory, measurement and review, led by the principal.{' '}
-        <Tbc id="duration">How long the Diagnostic takes, start to written finding.</Tbc>
+        About four weeks of inventory, measurement and review, led by the principal.
       </>
     ),
   },
   {
     n: '4',
     title: 'The finding',
-    body: 'A written finding, walked through with your leadership team. What you do next is your decision.',
+    body: 'A written finding, walked through with your leadership team in week four. What you do next is your decision.',
   },
 ]
 
@@ -210,13 +199,13 @@ export default function DiagnosticPage() {
                 <div>
                   <dt>Length</dt>
                   <dd>
-                    <Tbc id="duration-glance">Weeks from start to finding.</Tbc>
+                    About four weeks, kickoff to written finding
                   </dd>
                 </div>
                 <div>
                   <dt>Your time</dt>
                   <dd>
-                    <Tbc id="client-time-glance">Hours asked of your team.</Tbc>
+                    About 10 to 15 hours across your team
                   </dd>
                 </div>
                 <div>
@@ -327,22 +316,22 @@ export default function DiagnosticPage() {
               <div>
                 <dt>What founding clients receive</dt>
                 <dd>
-                  <Tbc id="founding-receive">The founding-client benefit, stated without a price.</Tbc>
+                  A follow-up measurement against the baseline 90 days after the finding,
+                  included. Founding-client terms on the Diagnostic, set out in the scope letter.
                 </dd>
               </div>
               <div>
                 <dt>What Firmcraft asks in return</dt>
                 <dd>
-                  <Tbc id="founding-ask">
-                    For example, feedback on the method, a reference call, or permission to describe
-                    the work.
-                  </Tbc>
+                  Candid feedback on the method, permission to describe the work without naming the
+                  company (it is named only with your written approval), and one reference call if
+                  the results hold up.
                 </dd>
               </div>
               <div>
                 <dt>Places</dt>
                 <dd>
-                  <Tbc id="founding-places">How many founding clients, and until when.</Tbc>
+                  Three founding clients, through March 31, 2027.
                 </dd>
               </div>
             </dl>

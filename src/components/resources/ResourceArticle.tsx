@@ -28,7 +28,8 @@ export function resourceMetadata(section: ResourceSection, slug: string): Metada
   if (!post) return {}
   const path = postPath(post)
   return {
-    title: post.title,
+    title: post.draft ? `Draft: ${post.title}` : post.title,
+    ...(post.draft ? { robots: { index: false, follow: false } } : {}),
     description: post.description,
     keywords: post.keywords,
     authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
@@ -71,6 +72,11 @@ export function ResourceArticle({ section, slug }: { section: ResourceSection; s
         <article className="post" data-proposed-copy="resource-entry">
           <header className="page-hero post-hero">
             <div className="wrap">
+              {post.draft ? (
+                <p className="post-draft" role="note">
+                  Draft for review. Not published, and hidden on firmcraft.ai until approved.
+                </p>
+              ) : null}
               <nav aria-label="Breadcrumb" className="post-crumbs">
                 <Link href="/resources">Resources</Link>
                 <span aria-hidden="true">/</span>

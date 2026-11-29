@@ -7,6 +7,7 @@ export function PostList({ items }: { items: BlogPost[] }) {
       {items.map((post) => (
         <li key={post.slug} className="post-card">
           <p className="post-meta">
+            {post.draft ? <span className="post-draft-tag">Draft</span> : null}
             <span>{post.topic}</span>
             <span aria-hidden="true">/</span>
             <time dateTime={post.published}>{formatDate(post.published)}</time>

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { BlogBlock } from '@/lib/resources'
+import { Scorecard } from './Scorecard'
 
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g
 
@@ -65,6 +66,51 @@ export function BlogBody({ blocks }: { blocks: BlogBlock[] }) {
                 ))}
               </ol>
             )
+          case 'checklist':
+            return (
+              <ul key={i} className="post-checklist">
+                {b.items.map((it, j) => (
+                  <li key={j}>
+                    <span className="post-box" aria-hidden="true" />
+                    <span>{inline(it)}</span>
+                  </li>
+                ))}
+              </ul>
+            )
+          case 'table':
+            return (
+              <div key={i} className="post-table-wrap">
+                <table className="post-table">
+                  {b.caption ? <caption>{b.caption}</caption> : null}
+                  <thead>
+                    <tr>
+                      {b.head.map((h) => (
+                        <th key={h} scope="col">
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {b.rows.map((r, j) => (
+                      <tr key={j}>
+                        {r.map((c, k) =>
+                          k === 0 ? (
+                            <th key={k} scope="row">
+                              {inline(c)}
+                            </th>
+                          ) : (
+                            <td key={k}>{inline(c)}</td>
+                          ),
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )
+          case 'scorecard':
+            return <Scorecard key={i} areas={b.areas} />
           case 'note':
             return (
               <aside key={i} className="post-note">

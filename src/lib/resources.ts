@@ -13,6 +13,10 @@ import { measureBeforeYouBuild } from '@/content/insights/measure-an-ai-project-
 import { aiAndErpData } from '@/content/insights/using-ai-with-the-data-in-your-erp'
 import { controlsForAgents } from '@/content/insights/controls-for-ai-agents-in-finance'
 import { aiInTheClose } from '@/content/insights/where-ai-fits-in-the-month-end-close'
+import { hoursSavedNotDollars } from '@/content/insights/hours-saved-are-not-dollars-saved'
+import { waitOrBuild } from '@/content/insights/wait-for-erp-vendor-agents-or-build-now'
+import { ownAtEnd } from '@/content/guides/what-you-should-own-when-an-ai-project-ends'
+import { readinessScorecard } from '@/content/guides/ai-readiness-scorecard-for-erp-companies'
 
 export const BLOG_BASE = 'https://firmcraft.ai'
 
@@ -23,6 +27,17 @@ export type BlogBlock =
   | { type: 'ul'; items: string[] }
   | { type: 'ol'; items: string[] }
   | { type: 'note'; text: string }
+  | { type: 'table'; head: string[]; rows: string[][]; caption?: string }
+  | { type: 'checklist'; items: string[] }
+  | { type: 'scorecard'; areas: ScorecardArea[] }
+
+export type ScorecardArea = {
+  id: string
+  name: string
+  statements: string[]
+  /** What to do first when this is the lowest-scoring area. */
+  fixFirst: string
+}
 
 export type ResourceSection = 'insights' | 'guides'
 
@@ -56,7 +71,21 @@ export type BlogPost = {
   keywords: string[]
   body: BlogBlock[]
   related?: { href: string; label: string }[]
+  /**
+   * Unpublished draft for Doyle's review. Drafts render only on Vercel preview
+   * deployments and in local development; production builds leave them out of
+   * every list, the sitemap, the feed and the static routes (they 404).
+   */
+  draft?: boolean
 }
+
+/**
+ * Fail closed: drafts appear only where we know we are not in production.
+ * VERCEL_ENV is 'preview' on PR deployments and 'production' on firmcraft.ai;
+ * any other build (Docker, CI, unknown) hides drafts.
+ */
+export const SHOW_DRAFTS =
+  process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development'
 
 export const AUTHOR = {
   name: 'Doyle Dettro',
@@ -66,10 +95,20 @@ export const AUTHOR = {
   personId: `${BLOG_BASE}/about#doyle-dettro`,
 }
 
-const ALL: BlogPost[] = [measureBeforeYouBuild, aiAndErpData, controlsForAgents, aiInTheClose]
+const ALL: BlogPost[] = [
+  measureBeforeYouBuild,
+  aiAndErpData,
+  controlsForAgents,
+  aiInTheClose,
+  // Drafts for Doyle's review (hidden in production until draft is removed).
+  hoursSavedNotDollars,
+  waitOrBuild,
+  ownAtEnd,
+  readinessScorecard,
+]
 
-/** Every entry, newest first; ties keep registry order. */
-export const posts: BlogPost[] = [...ALL].sort((a, b) => b.published.localeCompare(a.published))
+/** Every visible entry, newest first; ties keep registry order. */
+export const posts: BlogPost[] = ALL.filter((p) => SHOW_DRAFTS || !p.draft).sort((a, b) => b.published.localeCompare(a.published))
 
 export function postsIn(section: ResourceSection) {
   return posts.filter((p) => p.section === section)
@@ -95,7 +134,20 @@ export function formatDate(iso: string) {
 /** Plain text of a post, for word counts and feeds. */
 export function postText(post: BlogPost) {
   return post.body
-    .map((b) => ('text' in b ? b.text : b.items.join(' ')))
+    .map((b) => {
+      switch (b.type) {
+        case 'ul':
+        case 'ol':
+        case 'checklist':
+          return b.items.join(' ')
+        case 'table':
+          return [...b.head, ...b.rows.flat()].join(' ')
+        case 'scorecard':
+          return b.areas.map((a) => [a.name, ...a.statements, a.fixFirst].join(' ')).join(' ')
+        default:
+          return b.text
+      }
+    })
     .join(' ')
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
 }

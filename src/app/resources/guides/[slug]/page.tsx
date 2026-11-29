@@ -13,5 +13,5 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
 }
 
 export default function GuidePage({ params }: { params: { slug: string } }) {
-  return <ResourceArticle section="insights" slug={params.slug} />
+  return <ResourceArticle section="guides" slug={params.slug} />
 }

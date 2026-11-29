@@ -73,8 +73,8 @@ export default function ForSmallBusinessPage() {
           <div className="wrap">
             <div className="cta-end">
               <h2>Start a conversation</h2>
-              <Link className="btn navy lg" href="/contact">
-                Contact Firmcraft
+              <Link className="btn navy lg" href="/diagnostic">
+                Book a call
               </Link>
             </div>
           </div>

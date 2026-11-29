@@ -157,8 +157,8 @@ export default function HowWeWorkPage() {
           <div className="wrap">
             <div className="how-cta">
               <h2>Start a conversation</h2>
-              <Link className="btn brass lg" href="/contact">
-                Contact Firmcraft
+              <Link className="btn brass lg" href="/diagnostic">
+                Book a call
               </Link>
             </div>
           </div>

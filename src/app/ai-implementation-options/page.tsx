@@ -162,8 +162,8 @@ export default function AiImplementationOptionsPage() {
                 <h2>Talk through the options</h2>
                 <p>An initial conversation carries no cost and no obligation.</p>
               </div>
-              <Link className="btn brass lg" href="/contact">
-                Contact Firmcraft
+              <Link className="btn brass lg" href="/diagnostic">
+                Book a call
               </Link>
             </div>
           </div>

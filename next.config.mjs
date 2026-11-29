@@ -69,6 +69,16 @@ const nextConfig = {
         statusCode: 301,
       },
       {
+        source: '/blog',
+        destination: '/resources/insights',
+        statusCode: 301,
+      },
+      {
+        source: '/blog/:slug',
+        destination: '/resources/insights/:slug',
+        statusCode: 301,
+      },
+      {
         source: '/trust',
         destination: '/sovereignty',
         statusCode: 301,

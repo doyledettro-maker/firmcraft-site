@@ -8,6 +8,7 @@ const NAV_ITEMS: { label: string; href: string; key: string }[] = [
   { label: 'Services', href: '/#services', key: 'services' },
   { label: 'Selected Work', href: '/work', key: 'work' },
   { label: 'Private equity', href: '/#pe', key: 'pe' },
+  { label: 'Resources', href: '/resources', key: 'resources' },
   { label: 'About', href: '/about', key: 'about' },
 ]
 
@@ -18,6 +19,7 @@ const MOBILE_ITEMS = [
   { label: 'How We Work', href: '/how-we-work' },
   { label: 'Selected Work', href: '/work' },
   { label: 'Private equity', href: '/#pe' },
+  { label: 'Resources', href: '/resources' },
   { label: 'About', href: '/about' },
 ]
 
@@ -30,6 +32,7 @@ export type SiteHeaderCurrent =
   | 'sovereignty'
   | 'work'
   | 'about'
+  | 'resources'
 
 export function SiteHeader({
   current,

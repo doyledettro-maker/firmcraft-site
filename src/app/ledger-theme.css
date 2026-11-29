@@ -168,3 +168,5 @@ body { font-feature-settings: normal; }
 /* Inner pages set lighter weights with utility classes; Ledger headings are bold. */
 .marketing-inner h1, .marketing h1 { font-weight: 800 !important; letter-spacing: -0.02em; }
 .marketing-inner h2, .marketing h2, .marketing-inner h3 { font-weight: 700 !important; }
+.site-footer .legal-links a { color: #9FB5AA; }
+.site-footer .legal-links a:hover { color: #FFFFFF; }

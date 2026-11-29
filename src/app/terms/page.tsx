@@ -48,8 +48,8 @@ const SECTIONS: { h: string; body: React.ReactNode }[] = [
     h: 'Intellectual property',
     body: (
       <p>
-        The Firmcraft name, wordmark, and site content are ours. Hermes Agent — the open-source
-        platform our managed deployments run on — is separately licensed under its own
+        The Firmcraft name, wordmark, and site content are ours. Hermes Agent, the open-source
+        platform our managed deployments run on, is separately licensed under its own
         open-source license by its maintainers; nothing here restricts your rights under that
         license.
       </p>
@@ -63,7 +63,7 @@ const SECTIONS: { h: string; body: React.ReactNode }[] = [
         disclaim implied warranties and are not liable for indirect or consequential damages
         arising from use of the site. Our total liability arising from the site is limited as
         stated in the applicable services agreement,
-        not here.)
+        not here.
       </p>
     ),
   },

@@ -6,7 +6,9 @@
 > business process, industry, and enterprise systems experience with hands-on
 > technical implementation.
 
-Firmcraft works with organizations where the owner, the chief executive, or
+Firmcraft's main focus is mid-size companies running an ERP, working with the
+CFO, controller and leadership team; it also serves private equity operating
+partners and smaller businesses. It works with organizations where the owner, the chief executive, or
 senior leadership drives the technology agenda, from owner-led businesses to the
 executive teams of larger enterprises. It also works with consulting, ERP
 implementation, accounting, and advisory firms that deliver artificial
@@ -15,6 +17,7 @@ delivery, or referral. The practice is independent: it does not resell software
 and does not receive vendor margin.
 
 ## Practice
+- [The AI and Systems Diagnostic](https://firmcraft.ai/diagnostic): the fixed-scope first engagement for mid-size companies running an ERP: AI tool and spend inventory, measured baseline, data exposure and controls review, ranked opportunities and a plan, delivered as a written finding in about four weeks
 - [Advisory](https://firmcraft.ai/advisory): advisory, managed AI services, infrastructure, and commissioned software
 - [Managed AI Services](https://firmcraft.ai/managed-ai-services): ongoing support for the three parts of a deployment that change over time: the models, the harness that connects them to the client's systems, and the context the system works from
 - [How We Work](https://firmcraft.ai/how-we-work): discovery, process redesign, implementation, training and evaluation, and ongoing support
@@ -23,6 +26,7 @@ and does not receive vendor margin.
 - [Commissioned Software](https://firmcraft.ai/commissioned-software): systems commonly obtained by subscription, built to the client's specification and transferred to the client to host, own, and change
 - [For Small Business](https://firmcraft.ai/for-small-business): managed artificial intelligence capability for smaller organizations
 - [Partner Firms](https://firmcraft.ai/partners): how Firmcraft works with consulting, ERP implementation, accounting, and advisory firms to deliver artificial intelligence to their clients
+- [AI Implementation Options](https://firmcraft.ai/ai-implementation-options): how a managed AI partner, a development agency, and an in-house team compare, when each fits, and what to ask before choosing
 
 ## Trust
 - [Selected Work](https://firmcraft.ai/work): Rumble Bee Tree Service (Springfield, Illinois), Dr. Sarah Carlson of Century Dental of Huntley (Huntley, Illinois), the AI-PSM process safety platform, of which Doyle Dettro is Chief Technology Officer, and Predictium, which he founded

@@ -346,9 +346,9 @@ export default function HomePage() {
                     </div>
                   </dl>
                 </article>
-                <p className="fl-label fl-rgroup">Built by the founder</p>
+                <p className="fl-label fl-rgroup">Being built by the founder</p>
                 <article className="fl-case fl-feature">
-                  <span className="fl-tag">Designed and run as CTO, in a regulated industry</span>
+                  <span className="fl-tag">Being built as CTO, in a regulated industry</span>
                   <h3>AI-PSM</h3>
                   <p>
                     Agentic AI for refinery process safety: deterministic rules, approval by a

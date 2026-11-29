@@ -40,12 +40,12 @@ export const selectedWork: WorkEntry[] = [
   },
   {
     id: 'ai-psm',
-    kind: 'Platform architecture and build',
+    kind: 'Platform architecture, in progress',
     title: 'AI-PSM',
     summary:
-      'An agentic AI platform for process safety and asset integrity at oil refineries, designed and built by Doyle Dettro as Chief Technology Officer.',
+      'An agentic AI platform for process safety and asset integrity at oil refineries, which Doyle Dettro is building as Chief Technology Officer.',
     body: [
-      'Doyle Dettro is Chief Technology Officer of AI-PSM, an agentic artificial intelligence platform for process safety and asset integrity at oil refineries. He designed and built the platform with Mike Marshall, PE, who brings the process safety expertise.',
+      'Doyle Dettro is Chief Technology Officer of AI-PSM, an agentic artificial intelligence platform for process safety and asset integrity at oil refineries. He is building the platform with Mike Marshall, PE, who brings the process safety expertise.',
       'The platform’s scoring runs on a deterministic rules engine that is checked against independent reference calculations. Its AI agents draft recommendations that a qualified person approves, and every action is recorded in an audit trail. The same controls carry into Firmcraft’s own deployments.',
     ],
     link: { href: 'https://ai-psm.com', label: 'ai-psm.com' },

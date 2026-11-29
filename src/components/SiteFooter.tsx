@@ -23,10 +23,7 @@ const COLUMNS: FooterColumn[] = [
     links: [
       { label: 'Selected Work', href: '/work' },
       { label: 'About', href: '/about' },
-<<<<<<< HEAD
       { label: 'Resources', href: '/resources' },
-=======
->>>>>>> origin/main
       { label: 'The Diagnostic', href: '/diagnostic' },
       { label: 'Contact', href: '/contact' },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/doyledettro', external: true },

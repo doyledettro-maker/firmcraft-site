@@ -1,6 +1,7 @@
-import type { BlogPost } from '@/lib/blog'
+import type { BlogPost } from '@/lib/resources'
 
 export const measureBeforeYouBuild: BlogPost = {
+  section: 'insights',
   slug: 'measure-an-ai-project-before-it-starts',
   title: 'How to measure an AI project before it starts',
   description:

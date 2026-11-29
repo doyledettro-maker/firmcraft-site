@@ -32,12 +32,12 @@ and does not receive vendor margin.
 - [Selected Work](https://firmcraft.ai/work): Rumble Bee Tree Service (Springfield, Illinois), Dr. Sarah Carlson of Century Dental of Huntley (Huntley, Illinois), the AI-PSM process safety platform, of which Doyle Dettro is Chief Technology Officer, and Predictium, which he founded
 - [About](https://firmcraft.ai/about): founder background (enterprise software project management, solution architecture and sales; Chief Technology Officer of AI-PSM; founder of Predictium) and operating principles
 
-## Blog
-- [Blog](https://firmcraft.ai/blog): notes for finance and operations leaders at mid-size companies that run an ERP
-- [How to measure an AI project before it starts](https://firmcraft.ai/blog/measure-an-ai-project-before-it-starts)
-- [Using AI with the data already in your ERP](https://firmcraft.ai/blog/using-ai-with-the-data-in-your-erp)
-- [Controls an AI agent needs before it touches the general ledger](https://firmcraft.ai/blog/controls-for-ai-agents-in-finance)
-- [Where AI fits in the month-end close](https://firmcraft.ai/blog/where-ai-fits-in-the-month-end-close)
+## Resources
+- [Resources](https://firmcraft.ai/resources): Insights (articles and a monthly model review) and Guides (documentation, how Firmcraft works, checklists) for finance and operations leaders at mid-size companies that run an ERP
+- [How to measure an AI project before it starts](https://firmcraft.ai/resources/insights/measure-an-ai-project-before-it-starts)
+- [Using AI with the data already in your ERP](https://firmcraft.ai/resources/insights/using-ai-with-the-data-in-your-erp)
+- [Controls an AI agent needs before it touches the general ledger](https://firmcraft.ai/resources/insights/controls-for-ai-agents-in-finance)
+- [Where AI fits in the month-end close](https://firmcraft.ai/resources/insights/where-ai-fits-in-the-month-end-close)
 
 ## Contact
 - Email: hello@firmcraft.ai

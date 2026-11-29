@@ -1,14 +1,14 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { ImageResponse } from 'next/og'
-import { getPost, posts } from '@/lib/blog'
+import { getPost, postsIn } from '@/lib/resources'
 
-export const alt = 'Firmcraft blog post'
+export const alt = 'Firmcraft Insights'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
 export function generateStaticParams() {
-  return posts.map((p) => ({ slug: p.slug }))
+  return postsIn('insights').map((p) => ({ slug: p.slug }))
 }
 
 const INK = '#13211B'
@@ -18,8 +18,8 @@ const DEEP = '#0F3D2B'
 const MUTE = '#4E5D56'
 
 export default async function PostOgImage({ params }: { params: { slug: string } }) {
-  const post = getPost(params.slug)
-  const title = post?.title ?? 'Firmcraft blog'
+  const post = getPost('insights', params.slug)
+  const title = post?.title ?? 'Firmcraft Insights'
   const dir = join(process.cwd(), 'src/assets/fonts/ledger')
   const [display, body] = await Promise.all([
     readFile(join(dir, 'og-SchibstedGrotesk-800.ttf')),
@@ -54,7 +54,7 @@ export default async function PostOgImage({ params }: { params: { slug: string }
             Firmcraft
           </span>
           <span style={{ fontSize: 24, color: MUTE, marginLeft: 12, letterSpacing: '0.08em' }}>
-            BLOG
+            INSIGHTS
           </span>
         </div>
 
@@ -92,7 +92,7 @@ export default async function PostOgImage({ params }: { params: { slug: string }
           }}
         >
           <span>Doyle Dettro, Founder and Principal</span>
-          <span>firmcraft.ai/blog</span>
+          <span>firmcraft.ai/resources</span>
         </div>
       </div>
     ),

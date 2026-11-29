@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import type { BlogBlock } from '@/lib/blog'
+import type { BlogBlock } from '@/lib/resources'
 
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g
 

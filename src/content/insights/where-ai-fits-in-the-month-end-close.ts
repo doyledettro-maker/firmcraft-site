@@ -1,6 +1,7 @@
-import type { BlogPost } from '@/lib/blog'
+import type { BlogPost } from '@/lib/resources'
 
 export const aiInTheClose: BlogPost = {
+  section: 'insights',
   slug: 'where-ai-fits-in-the-month-end-close',
   title: 'Where AI fits in the month-end close',
   description:
@@ -29,7 +30,7 @@ export const aiInTheClose: BlogPost = {
     { type: 'h2', text: 'Start with where the days go' },
     {
       type: 'p',
-      text: 'Before choosing a task, look at the close calendar and the task list and find out which steps hold up the rest. The bottleneck is often not the step people complain about most. It may be a reconciliation that cannot start until a report arrives, or commentary that waits on answers from operations. The [baseline approach](/blog/measure-an-ai-project-before-it-starts) applies here: measure effort and elapsed time by task for one or two closes, then choose.',
+      text: 'Before choosing a task, look at the close calendar and the task list and find out which steps hold up the rest. The bottleneck is often not the step people complain about most. It may be a reconciliation that cannot start until a report arrives, or commentary that waits on answers from operations. The [baseline approach](/resources/insights/measure-an-ai-project-before-it-starts) applies here: measure effort and elapsed time by task for one or two closes, then choose.',
     },
     { type: 'h2', text: 'Tasks that suit AI' },
     { type: 'h3', text: 'Reconciliation exceptions' },
@@ -62,7 +63,7 @@ export const aiInTheClose: BlogPost = {
       type: 'ul',
       items: [
         'Judgments and estimates: reserves, impairments, revenue recognition conclusions and anything that requires a position the company will defend. AI can assemble the evidence; a qualified person decides.',
-        'The calculations themselves: amounts, allocations, currency translation and consolidation adjustments belong in the ERP or in tested code, where they are repeatable. See [controls an AI agent needs](/blog/controls-for-ai-agents-in-finance).',
+        'The calculations themselves: amounts, allocations, currency translation and consolidation adjustments belong in the ERP or in tested code, where they are repeatable. See [controls an AI agent needs](/resources/insights/controls-for-ai-agents-in-finance).',
         'Final posting and sign-off: in the first phase, every entry an agent prepares should be approved by a person before it posts.',
       ],
     },
@@ -88,6 +89,6 @@ export const aiInTheClose: BlogPost = {
   related: [
     { href: '/diagnostic', label: 'The Diagnostic' },
     { href: '/advisory', label: 'Advisory services' },
-    { href: '/blog/measure-an-ai-project-before-it-starts', label: 'How to measure an AI project before it starts' },
+    { href: '/resources/insights/measure-an-ai-project-before-it-starts', label: 'How to measure an AI project before it starts' },
   ],
 }

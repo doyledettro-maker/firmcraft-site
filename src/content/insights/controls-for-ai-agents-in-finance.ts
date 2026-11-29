@@ -1,6 +1,7 @@
-import type { BlogPost } from '@/lib/blog'
+import type { BlogPost } from '@/lib/resources'
 
 export const controlsForAgents: BlogPost = {
+  section: 'insights',
   slug: 'controls-for-ai-agents-in-finance',
   title: 'Controls an AI agent needs before it touches the general ledger',
   description:
@@ -106,6 +107,6 @@ export const controlsForAgents: BlogPost = {
   related: [
     { href: '/how-we-work', label: 'How Firmcraft works' },
     { href: '/managed-ai-services', label: 'Managed AI services' },
-    { href: '/blog/using-ai-with-the-data-in-your-erp', label: 'Using AI with the data already in your ERP' },
+    { href: '/resources/insights/using-ai-with-the-data-in-your-erp', label: 'Using AI with the data already in your ERP' },
   ],
 }

@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 import { JsonLd } from '@/components/JsonLd'
-import { BlogBody, slugify } from '@/components/blog/BlogBody'
+import { BlogBody, slugify } from './BlogBody'
 import {
   AUTHOR,
   articleJsonLd,
@@ -13,22 +13,20 @@ import {
   formatDate,
   getPost,
   postPath,
-  posts,
+  postsIn,
   readingMinutes,
-} from '@/lib/blog'
-import '../blog.css'
+  SECTIONS,
+  type ResourceSection,
+} from '@/lib/resources'
 
-// Only the posts in the registry exist; any other /blog/* path is a 404.
-export const dynamicParams = false
-
-export function generateStaticParams() {
-  return posts.map((p) => ({ slug: p.slug }))
+export function resourceParams(section: ResourceSection) {
+  return postsIn(section).map((p) => ({ slug: p.slug }))
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const post = getPost(params.slug)
+export function resourceMetadata(section: ResourceSection, slug: string): Metadata {
+  const post = getPost(section, slug)
   if (!post) return {}
-  const path = postPath(post.slug)
+  const path = postPath(post)
   return {
     title: post.title,
     description: post.description,
@@ -54,26 +52,29 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   }
 }
 
-export default function BlogPostPage({ params }: { params: { slug: string } }) {
-  const post = getPost(params.slug)
+export function ResourceArticle({ section, slug }: { section: ResourceSection; slug: string }) {
+  const post = getPost(section, slug)
   if (!post) notFound()
+  const sec = SECTIONS[section]
 
   const sections = post.body.filter(
     (b): b is Extract<typeof b, { type: 'h2' }> => b.type === 'h2',
   )
-  const more = posts.filter((p) => p.slug !== post.slug).slice(0, 3)
+  const more = postsIn(section).filter((p) => p.slug !== post.slug).slice(0, 3)
 
   return (
     <>
-      <SiteHeader current="blog" />
+      <SiteHeader current="resources" />
       <JsonLd data={articleJsonLd(post)} />
-      <JsonLd data={breadcrumbJsonLd(post)} />
+      <JsonLd data={breadcrumbJsonLd(section, post)} />
       <main className="marketing-inner blog-page">
-        <article className="post" data-proposed-copy="blog-post">
+        <article className="post" data-proposed-copy="resource-entry">
           <header className="page-hero post-hero">
             <div className="wrap">
               <nav aria-label="Breadcrumb" className="post-crumbs">
-                <Link href="/blog">Blog</Link>
+                <Link href="/resources">Resources</Link>
+                <span aria-hidden="true">/</span>
+                <Link href={sec.path}>{sec.label}</Link>
                 <span aria-hidden="true">/</span>
                 <span>{post.topic}</span>
               </nav>
@@ -158,11 +159,11 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         {more.length ? (
           <section className="sec post-more">
             <div className="wrap">
-              <p className="eyebrow">More from the blog</p>
+              <p className="eyebrow">More {sec.label.toLowerCase()}</p>
               <ul className="post-more-list">
                 {more.map((p) => (
                   <li key={p.slug}>
-                    <Link href={postPath(p.slug)}>{p.title}</Link>
+                    <Link href={postPath(p)}>{p.title}</Link>
                     <span>{p.topic}</span>
                   </li>
                 ))}

@@ -1,6 +1,7 @@
-import type { BlogPost } from '@/lib/blog'
+import type { BlogPost } from '@/lib/resources'
 
 export const aiAndErpData: BlogPost = {
+  section: 'insights',
   slug: 'using-ai-with-the-data-in-your-erp',
   title: 'Using AI with the data already in your ERP',
   description:
@@ -74,7 +75,7 @@ export const aiAndErpData: BlogPost = {
     },
     {
       type: 'p',
-      text: 'In the first phase, most write-back should arrive as a draft or a pending document for a person to approve. The controls that make this safe are covered in a separate post on [controls an AI agent needs before it touches the general ledger](/blog/controls-for-ai-agents-in-finance).',
+      text: 'In the first phase, most write-back should arrive as a draft or a pending document for a person to approve. The controls that make this safe are covered in a separate post on [controls an AI agent needs before it touches the general ledger](/resources/insights/controls-for-ai-agents-in-finance).',
     },
     { type: 'h2', text: 'Multi-entity and multi-currency' },
     {

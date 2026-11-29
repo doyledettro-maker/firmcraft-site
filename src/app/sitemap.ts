@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { BLOG_UPDATED, postPath, posts } from '@/lib/blog'
 
 const BASE = 'https://firmcraft.ai'
 
@@ -19,6 +20,8 @@ const ROUTES: { path: string; priority: number; lastModified: string }[] = [
   { path: '/for-small-business', priority: 0.8, lastModified: '2026-09-19' },
   { path: '/work', priority: 0.8, lastModified: '2026-11-26' },
   { path: '/about', priority: 0.8, lastModified: '2026-11-26' },
+  { path: '/blog', priority: 0.7, lastModified: BLOG_UPDATED },
+  ...posts.map((p) => ({ path: postPath(p.slug), priority: 0.6, lastModified: p.updated })),
   { path: '/contact', priority: 0.6, lastModified: '2026-09-19' },
   { path: '/privacy', priority: 0.3, lastModified: '2026-06-12' },
   { path: '/terms', priority: 0.3, lastModified: '2026-06-12' },

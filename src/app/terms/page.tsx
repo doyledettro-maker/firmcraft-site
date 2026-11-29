@@ -63,7 +63,7 @@ const SECTIONS: { h: string; body: React.ReactNode }[] = [
         disclaim implied warranties and are not liable for indirect or consequential damages
         arising from use of the site. Our total liability arising from the site is limited as
         stated in the applicable services agreement,
-        not here.)
+        not here.
       </p>
     ),
   },

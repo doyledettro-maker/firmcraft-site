@@ -8,7 +8,7 @@ import { selectedWork } from '@/lib/selected-work'
 import './home.css'
 
 export const metadata: Metadata = {
-  title: 'Firmcraft — AI Advisory and Managed Services',
+  title: 'Firmcraft | AI Advisory and Managed Services',
   description:
     'Firmcraft advises business owners and executive teams on artificial intelligence and technology strategy, implements what the strategy requires, and manages it on an ongoing basis.',
   alternates: { canonical: '/' },

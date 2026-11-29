@@ -37,7 +37,10 @@ const NAV = [
   { label: 'Services', href: '#services' },
   { label: 'Selected Work', href: '/work' },
   { label: 'Private equity', href: '#pe' },
+<<<<<<< HEAD
   { label: 'Resources', href: '/resources' },
+=======
+>>>>>>> origin/main
   { label: 'About', href: '/about' },
 ]
 
@@ -48,7 +51,10 @@ const MOBILE_NAV = [
   { label: 'Advisory', href: '/advisory' },
   { label: 'How We Work', href: '/how-we-work' },
   { label: 'Selected Work', href: '/work' },
+<<<<<<< HEAD
   { label: 'Resources', href: '/resources' },
+=======
+>>>>>>> origin/main
   { label: 'About', href: '/about' },
 ]
 

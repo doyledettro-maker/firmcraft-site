@@ -8,8 +8,8 @@ export const aiInTheClose: BlogPost = {
     'Which month-end close tasks suit AI today, which should stay with the finance team, and how to choose the first one.',
   summary:
     'AI fits the parts of the month-end close that involve gathering evidence, matching items and drafting explanations: reconciliation exceptions, accrual support, variance commentary, intercompany matching and close follow-up. Judgment calls and the calculations themselves stay with the finance team and the ERP.',
-  published: '2026-12-01',
-  updated: '2026-12-01',
+  published: '2026-11-29',
+  updated: '2026-11-29',
   topic: 'Month-end close',
   keywords: [
     'AI month-end close',

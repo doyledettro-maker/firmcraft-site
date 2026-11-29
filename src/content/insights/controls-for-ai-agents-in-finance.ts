@@ -8,8 +8,8 @@ export const controlsForAgents: BlogPost = {
     'The controls that let an AI agent work in finance: its own identity, least privilege, segregation of duties, approval gates, audit trail and testing.',
   summary:
     'An AI agent that works in finance should be controlled like a new member of staff with system access: its own identity, the narrowest permissions the task needs, segregation of duties, a person approving what it prepares, a complete audit trail, and testing against known answers before and after every change.',
-  published: '2026-12-01',
-  updated: '2026-12-01',
+  published: '2026-11-29',
+  updated: '2026-11-29',
   topic: 'Controls',
   keywords: [
     'AI agent controls',

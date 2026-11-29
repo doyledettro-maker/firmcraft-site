@@ -236,4 +236,4 @@ export function breadcrumbJsonLd(section?: ResourceSection, post?: BlogPost) {
 }
 
 /** Most recent change to any entry, for the /resources sitemap entries. */
-export const BLOG_UPDATED = posts.map((p) => p.updated).sort().at(-1) ?? '2026-12-01'
+export const BLOG_UPDATED = posts.map((p) => p.updated).sort().at(-1) ?? '2026-11-29'

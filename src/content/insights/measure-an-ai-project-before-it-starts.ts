@@ -8,8 +8,8 @@ export const measureBeforeYouBuild: BlogPost = {
     'Many AI projects in finance are judged on impressions because nobody measured the work beforehand. How to set a baseline a CFO will accept.',
   summary:
     'An AI project can only be judged against a baseline taken before the work changes. Measure volume, time, cycle time and error rate on the current process, agree in advance how the result will be valued, and measure again the same way afterward.',
-  published: '2026-12-01',
-  updated: '2026-12-01',
+  published: '2026-11-29',
+  updated: '2026-11-29',
   topic: 'Baselines',
   keywords: [
     'AI ROI finance',

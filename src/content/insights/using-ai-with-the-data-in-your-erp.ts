@@ -8,8 +8,8 @@ export const aiAndErpData: BlogPost = {
     'AI can work with the data in an existing ERP without a new platform, provided access, definitions, write-back and data location are settled first.',
   summary:
     'AI can usually work with the data already in an ERP, without a migration or a new platform. What decides success is how it gets access, whether the business definitions behind the data are written down, how anything it produces goes back into the system, and where the data is processed.',
-  published: '2026-12-01',
-  updated: '2026-12-01',
+  published: '2026-11-29',
+  updated: '2026-11-29',
   topic: 'ERP data',
   keywords: [
     'AI ERP integration',

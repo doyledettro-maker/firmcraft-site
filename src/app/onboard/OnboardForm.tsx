@@ -435,7 +435,7 @@ export function OnboardForm() {
           >
             hello@firmcraft.ai
           </a>{' '}
-          or text Doyle directly at (217) 206-5142.
+          or text Doyle directly at (217) 303-8319.
         </p>
         <div className="flex flex-wrap gap-3 mt-2">
           <a href="/" className="btn btn-ghost">

@@ -1,14 +1,15 @@
 import type { Metadata } from 'next'
+import { withShare } from '@/lib/page-meta'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 import { ContactForm } from '@/components/ContactForm'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: 'Contact',
   alternates: { canonical: '/contact' },
   description:
     'Contact Firmcraft about artificial intelligence advisory, managed services, and infrastructure.',
-}
+})
 
 const POINTS: [string, string][] = [
   ['Initial conversation', 'An initial conversation carries no cost and no obligation.'],

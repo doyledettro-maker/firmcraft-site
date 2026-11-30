@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
+import { withShare } from '@/lib/page-meta'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: 'Terms of Use',
   description:
     'Terms of use for the firmcraft.ai website. Client engagements are governed by separate, signed services agreements.',
   alternates: { canonical: '/terms' },
-}
+})
 
 const SECTIONS: { h: string; body: React.ReactNode }[] = [
   {

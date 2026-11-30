@@ -86,7 +86,7 @@ export const controlsForAgents: BlogPost = {
     },
     {
       type: 'note',
-      text: "The same controls run through AI-PSM, the agentic AI platform for process safety and asset integrity at oil refineries that Doyle Dettro is building as its Chief Technology Officer. Its scoring is calculated by a deterministic rules engine checked against independent reference calculations, its agents draft recommendations that a qualified person approves, and every action is recorded in an audit trail. See [Selected Work](/work).",
+      text: "The same controls are being built into AI-PSM, the agentic AI platform for process safety and asset integrity at oil refineries that Doyle Dettro is building as its Chief Technology Officer. Its scoring is designed around a deterministic rules engine checked against independent reference calculations, its agents draft recommendations that a qualified person approves, and every action is recorded in an audit trail. See [Selected Work](/work).",
     },
     { type: 'h2', text: 'What an auditor is likely to ask' },
     {

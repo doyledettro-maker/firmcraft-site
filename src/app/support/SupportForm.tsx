@@ -108,7 +108,7 @@ export function SupportForm() {
         <p className="text-[16.5px] leading-[1.55] text-ink-2 m-0">
           You&apos;ll hear from us within{' '}
           <strong className="text-ink font-medium">{successInfo.timeframe}</strong>. If your
-          situation changes — or this becomes urgent — reply to our email or text Doyle directly at
+          situation changes or this becomes urgent, reply to our email or call
           (217) 303-8319.
         </p>
         <button

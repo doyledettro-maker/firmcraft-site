@@ -1,15 +1,16 @@
 import type { Metadata } from 'next'
+import { withShare } from '@/lib/page-meta'
 import Link from 'next/link'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 import './adaptable-software.css'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: 'Adaptable Software',
   description:
     'How Firmcraft builds software that the client owns and can adapt as its needs change, host where it chooses, and change without depending on Firmcraft.',
   alternates: { canonical: '/adaptable-software' },
-}
+})
 
 const sections = [
   {

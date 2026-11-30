@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { withShare } from '@/lib/page-meta'
 import Link from 'next/link'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
@@ -11,12 +12,12 @@ import '../resources.css'
 const DESCRIPTION =
   'Firmcraft Guides: documentation on how Firmcraft works, how client data is handled, and checklists to use before and during an AI engagement.'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: 'Guides',
   description: DESCRIPTION,
   alternates: { canonical: '/resources/guides' },
   openGraph: { title: 'Firmcraft Guides', description: DESCRIPTION, url: '/resources/guides', type: 'website' },
-}
+})
 
 export default function GuidesPage() {
   const guides = postsIn('guides')

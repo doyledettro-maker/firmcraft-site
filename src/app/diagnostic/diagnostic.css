@@ -56,6 +56,8 @@
 .dg-provide dt { font-family: var(--font-display); font-weight: 700; font-size: 18px; }
 .dg-provide dd { margin: 6px 0 0; color: var(--lg-ink-2); font-size: 15.5px; }
 
+.dg-metric { display: block; font-family: var(--font-display); font-weight: 800; font-size: 26px; letter-spacing: -0.02em; color: var(--lg-green-deep); margin-bottom: 4px; }
+
 .dg-founding { background: var(--lg-sheet); }
 .dg-terms { margin: 0; border-top: 2px solid var(--lg-ink); }
 .dg-terms > div { display: grid; grid-template-columns: 200px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--lg-rule-soft); }

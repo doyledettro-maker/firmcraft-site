@@ -1,14 +1,15 @@
 import type { Metadata } from 'next'
+import { withShare } from '@/lib/page-meta'
 import Link from 'next/link'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: 'Data Sovereignty',
   description:
     "How Firmcraft handles client data, what runs inside a client's own environment, and how those decisions are made.",
   alternates: { canonical: '/sovereignty' },
-}
+})
 
 const sections = [
   {

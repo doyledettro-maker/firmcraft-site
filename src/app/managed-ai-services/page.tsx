@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { withShare } from '@/lib/page-meta'
 import Link from 'next/link'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
@@ -9,11 +10,11 @@ import './managed-ai-services.css'
 const DESCRIPTION =
   'How Firmcraft supports artificial intelligence systems after implementation: the models they use, the harness that connects those models to the organization’s systems, and the context the systems work from.'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: 'Managed AI Services',
   description: DESCRIPTION,
   alternates: { canonical: '/managed-ai-services' },
-}
+})
 
 const parts = [
   {

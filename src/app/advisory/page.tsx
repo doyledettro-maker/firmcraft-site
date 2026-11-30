@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { withShare } from '@/lib/page-meta'
 import Link from 'next/link'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
@@ -36,12 +37,12 @@ const SERVICES = [
   }),
 ]
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: 'Advisory Services',
   description:
     'Advisory, managed AI services, infrastructure, and commissioned software for organizations bringing artificial intelligence into their operations.',
   alternates: { canonical: '/advisory' },
-}
+})
 
 export default function AdvisoryPage() {
   return (
@@ -55,8 +56,8 @@ export default function AdvisoryPage() {
           <div className="wrap">
             <h1>Advisory</h1>
             <p className="lede">
-              Firmcraft is an advisory practice. The firm offers managed artificial intelligence
-              services, the infrastructure that supports them, and software built for clients to
+              Firmcraft provides AI implementation for small and mid-size companies. The firm
+              offers managed artificial intelligence services, the infrastructure that supports them, and software built for clients to
               own, and it advises on the decisions that determine whether any of them is worth
               undertaking.
             </p>

@@ -21,9 +21,9 @@ import './home-ledger.css'
  */
 
 export const metadata: Metadata = {
-  title: { absolute: 'Firmcraft | AI for mid-size companies running an ERP' },
+  title: { absolute: 'Firmcraft | AI implementation for small and mid-size companies' },
   description:
-    'AI designed, built and run inside your ERP and finance stack for mid-size companies, from a measured baseline, by a principal trained in public accounting with more than twenty years in ERP and finance systems.',
+    'AI implementation for small and mid-size companies: designed, built and run inside your ERP and finance stack, from a measured baseline, by a principal trained in public accounting with more than twenty years in ERP and finance systems.',
   alternates: { canonical: '/' },
 }
 
@@ -342,7 +342,7 @@ export default function HomePage() {
                       <dd>
                         Once Firmcraft introduced practical AI, Dr. Carlson automated it herself. Both
                         staff returned to their core roles, so the practice did not have to hire 2
-                        people to fill the gap, about $160k a year. Cash from insurance
+                        people to fill the gap, about $160,000 a year. Cash from insurance
                         reimbursements now arrives 20 days sooner.
                       </dd>
                     </div>

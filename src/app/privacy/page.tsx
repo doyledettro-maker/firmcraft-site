@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
+import { withShare } from '@/lib/page-meta'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: 'Privacy Policy',
   description:
     'How Firmcraft collects, uses, and protects information on firmcraft.ai and in our services. First-party analytics only, no ad trackers, no sale of personal data.',
   alternates: { canonical: '/privacy' },
-}
+})
 
 const SECTIONS: { h: string; body: React.ReactNode }[] = [
   {

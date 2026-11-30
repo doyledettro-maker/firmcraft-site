@@ -9,7 +9,7 @@ import './marketing-shared.css'
 import './ledger-theme.css'
 import { ledgerFontVars } from './fonts'
 
-const PITCH_TITLE = 'Firmcraft | AI for mid-size companies running an ERP'
+const PITCH_TITLE = 'Firmcraft | AI implementation for small and mid-size companies'
 const PITCH_SHARE =
   'AI designed, built and run inside your ERP and finance stack, from a measured baseline. Every engagement starts with a Diagnostic.'
 
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: '%s | Firmcraft',
   },
   description:
-    'Firmcraft designs, builds and runs AI inside the ERP and finance stack of mid-size companies, from a measured baseline. Led by a principal trained in public accounting with more than twenty years in ERP and finance systems.',
+    'Firmcraft provides AI implementation for small and mid-size companies: AI designed, built and run inside the ERP and finance stack, from a measured baseline. Led by a principal trained in public accounting with more than twenty years in ERP and finance systems.',
   metadataBase: new URL('https://firmcraft.ai'),
   openGraph: {
     title: PITCH_TITLE,

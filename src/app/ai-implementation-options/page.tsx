@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { withShare } from '@/lib/page-meta'
 import Link from 'next/link'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
@@ -6,12 +7,12 @@ import { JsonLd } from '@/components/JsonLd'
 import { faqJsonLd } from '@/lib/structured-data'
 import '../partners/partners.css'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: 'Managed AI Partner, Agency, or In-House Team',
   description:
     'How a managed AI partner, a development agency, and an in-house team compare for implementing artificial intelligence in a business, when each one fits, and what to ask before choosing.',
   alternates: { canonical: '/ai-implementation-options' },
-}
+})
 
 const options = [
   {
@@ -119,7 +120,8 @@ export default function AiImplementationOptionsPage() {
             <div className="pkg-head">
               <h2>Where Firmcraft fits</h2>
               <p>
-                Firmcraft is a managed AI partner. The client owns the software built for it, under
+                Firmcraft provides AI implementation for small and mid-size companies, as a managed
+                AI partner. The client owns the software built for it, under
                 the arrangement described in{' '}
                 <Link href="/adaptable-software">Adaptable Software</Link>. Client data stays in the
                 client&apos;s own environment unless there is an agreed reason to move it, as set

@@ -1,16 +1,17 @@
 import type { Metadata } from 'next'
+import { withShare } from '@/lib/page-meta'
 import Link from 'next/link'
 import { ProcessVideo } from '@/components/ProcessVideo'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 import './how-we-work.css'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: 'How We Work',
   description:
     "Firmcraft's approach to assessment, implementation, and ongoing support, adapted from enterprise systems implementation practice.",
   alternates: { canonical: '/how-we-work' },
-}
+})
 
 const sections = [
   {

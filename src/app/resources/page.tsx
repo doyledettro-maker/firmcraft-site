@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { withShare } from '@/lib/page-meta'
 import Link from 'next/link'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
@@ -8,7 +9,7 @@ import { breadcrumbJsonLd, postsIn, RESOURCES_DESCRIPTION, resourcesJsonLd, SECT
 import { EXISTING_GUIDES } from '@/lib/guides-existing'
 import './resources.css'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: 'Resources',
   description: RESOURCES_DESCRIPTION,
   alternates: {
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
     types: { 'application/rss+xml': [{ url: '/resources/feed.xml', title: 'Firmcraft Resources' }] },
   },
   openGraph: { title: 'Firmcraft Resources', description: RESOURCES_DESCRIPTION, url: '/resources', type: 'website' },
-}
+})
 
 export default function ResourcesPage() {
   const insights = postsIn('insights').slice(0, 4)

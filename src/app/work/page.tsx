@@ -1,16 +1,17 @@
 import type { Metadata } from 'next'
+import { withShare } from '@/lib/page-meta'
 import Link from 'next/link'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 import { selectedWork } from '@/lib/selected-work'
 import './work.css'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: 'Selected Work',
   description:
     'Selected Firmcraft engagements and ventures: Rumble Bee Tree Service, Century Dental of Huntley in Huntley, Illinois, the AI-PSM process safety platform, and Predictium.',
   alternates: { canonical: '/work' },
-}
+})
 
 export default function WorkPage() {
   return (

@@ -1,6 +1,6 @@
 /**
  * Selected work, shared by /work and the homepage section.
- * Every fact here was confirmed by Doyle (Nov 26, 2026), including permission
+ * Every fact here was confirmed by Doyle (Nov 26, 2026; results figures Nov 28), including permission
  * to name each client. Do not add details that have not been confirmed.
  */
 export type WorkEntry = {
@@ -20,11 +20,11 @@ export const selectedWork: WorkEntry[] = [
     title: 'Rumble Bee Tree Service',
     place: 'Springfield, Illinois',
     summary:
-      'A tree service business moved from paper to an AI agent the owner runs from his phone, and its capacity has tripled.',
+      'A tree service business moved from paper to an AI agent the owner runs from his phone. Capacity for revenue work tripled.',
     body: [
       'Before working with Firmcraft, the owner, Mike Carr, divided his time roughly equally among three things: tree work, administration, and hand-delivering contracts to customers. Most of the business ran on paper.',
       'Firmcraft mapped the administrative work and set up an AI agent for the business, hosted on a dedicated server and managed by Firmcraft, which the owner uses from his phone. Quotes, contracts, and invoicing now run electronically.',
-      'The owner now works on the business full time and reports that the company’s capacity has tripled.',
+      'The owner now works on the business full time, and the company’s capacity for revenue-generating work has tripled.',
     ],
   },
   {
@@ -33,9 +33,10 @@ export const selectedWork: WorkEntry[] = [
     title: 'Dr. Sarah Carlson, Century Dental of Huntley',
     place: 'Huntley, Illinois',
     summary:
-      'A dentist and practice partner who automated her practice’s insurance reimbursement work herself, freeing two staff members for their core roles.',
+      'A dentist and practice partner who automated her practice’s insurance reimbursement work herself. Two hires avoided, about $160,000 a year, and reimbursement cash 20 days sooner.',
     body: [
       'Not every engagement ends with Firmcraft delivering a system. Dr. Sarah Carlson is a dentist and the primary partner of Century Dental of Huntley. Firmcraft introduced her to the practical use of artificial intelligence, and she has since automated the practice’s insurance reimbursement work with insurance companies herself. That change freed the receptionist and a dental assistant to return to the work their roles are meant for.',
+      'Because both staff returned to their core roles, the practice did not have to hire two people to fill the gap, a cost of about $160,000 a year. Cash from insurance reimbursements now arrives 20 days sooner.',
     ],
   },
   {

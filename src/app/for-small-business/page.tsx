@@ -1,15 +1,16 @@
 import type { Metadata } from 'next'
+import { withShare } from '@/lib/page-meta'
 import Link from 'next/link'
 import { SmallBusinessVideo } from '@/components/SmallBusinessVideo'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: 'For Small Business',
   description:
     'A managed artificial intelligence capability for smaller organizations, operated by Firmcraft.',
   alternates: { canonical: '/for-small-business' },
-}
+})
 
 export default function ForSmallBusinessPage() {
   return (

@@ -1,16 +1,17 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import { withShare } from '@/lib/page-meta'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 import { StatusBanner } from './StatusBanner'
 import { SupportForm } from './SupportForm'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: 'Support',
   alternates: { canonical: '/support' },
   description:
     'Get help with your Firmcraft AI operator — system status, common questions, and a direct line to our team.',
-}
+})
 
 const FAQ: { q: React.ReactNode; a: React.ReactNode }[] = [
   {

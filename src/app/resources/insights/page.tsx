@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { withShare } from '@/lib/page-meta'
 import Link from 'next/link'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
@@ -10,7 +11,7 @@ import '../resources.css'
 const DESCRIPTION =
   'Firmcraft Insights: articles for finance and operations leaders at mid-size companies that run an ERP, and a monthly review of AI models for finance work.'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: 'Insights',
   description: DESCRIPTION,
   alternates: {
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     types: { 'application/rss+xml': [{ url: '/resources/feed.xml', title: 'Firmcraft Resources' }] },
   },
   openGraph: { title: 'Firmcraft Insights', description: DESCRIPTION, url: '/resources/insights', type: 'website' },
-}
+})
 
 export default function InsightsPage() {
   return (

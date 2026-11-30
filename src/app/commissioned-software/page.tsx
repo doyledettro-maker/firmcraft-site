@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { withShare } from '@/lib/page-meta'
 import Link from 'next/link'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
@@ -6,12 +7,12 @@ import { JsonLd } from '@/components/JsonLd'
 import { serviceJsonLd } from '@/lib/structured-data'
 import './commissioned-software.css'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: 'Commissioned Software',
   description:
     'Firmcraft builds systems that organizations commonly obtain by subscription, to the client’s specification, and transfers them to the client to host, own, and change.',
   alternates: { canonical: '/commissioned-software' },
-}
+})
 
 const SERVICE = serviceJsonLd({
   name: 'Commissioned software',

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { withShare } from '@/lib/page-meta'
 import Image from 'next/image'
 import Link from 'next/link'
 import { SiteHeader } from '@/components/SiteHeader'
@@ -7,12 +8,12 @@ import { JsonLd } from '@/components/JsonLd'
 import { personJsonLd } from '@/lib/structured-data'
 import './about.css'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: 'About',
   description:
-    'Firmcraft is an advisory practice combining business process, industry, and enterprise systems experience with hands-on technical implementation.',
+    'Firmcraft provides AI implementation for small and mid-size companies, combining business process, industry, and enterprise systems experience with hands-on technical implementation.',
   alternates: { canonical: '/about' },
-}
+})
 
 const principles = [
   {
@@ -49,9 +50,9 @@ export default function AboutPage() {
               <div>
                 <h1>About Firmcraft</h1>
                 <p className="lede">
-                  Firmcraft is an advisory practice working with business owners and executive
-                  teams on artificial intelligence and technology strategy, implementation, and
-                  ongoing management.
+                  Firmcraft provides AI implementation for small and mid-size companies: strategy,
+                  implementation and ongoing management, working with owners, executive teams and
+                  finance leaders.
                 </p>
               </div>
             </div>

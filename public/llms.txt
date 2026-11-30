@@ -1,8 +1,8 @@
 # Firmcraft
 
-> Firmcraft advises business owners and executive teams on artificial
-> intelligence and technology strategy, implements what the strategy requires,
-> and manages the result on an ongoing basis. The practice brings together
+> Firmcraft provides AI implementation for small and mid-size companies. It
+> advises on artificial intelligence and technology strategy, implements what
+> the strategy requires, and manages the result on an ongoing basis. The practice brings together
 > business process, industry, and enterprise systems experience with hands-on
 > technical implementation.
 
@@ -30,7 +30,7 @@ and does not receive vendor margin.
 
 ## Trust
 - [Selected Work](https://firmcraft.ai/work): Rumble Bee Tree Service (Springfield, Illinois), Dr. Sarah Carlson of Century Dental of Huntley (Huntley, Illinois), the AI-PSM process safety platform, of which Doyle Dettro is Chief Technology Officer, and Predictium, which he founded
-- [About](https://firmcraft.ai/about): founder background (enterprise software project management, solution architecture and sales; Chief Technology Officer of AI-PSM; founder of Predictium) and operating principles
+- [About](https://firmcraft.ai/about): founder background (passed the CPA examination; more than twenty years in ERP and finance systems, including a finance architecture program across 150 countries; Chief Technology Officer of AI-PSM; founder of Predictium) and operating principles
 
 ## Resources
 - [Resources](https://firmcraft.ai/resources): Insights (articles and a monthly model review) and Guides (documentation, how Firmcraft works, checklists) for finance and operations leaders at mid-size companies that run an ERP

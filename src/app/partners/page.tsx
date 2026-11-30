@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { withShare } from '@/lib/page-meta'
 import Link from 'next/link'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
@@ -6,12 +7,12 @@ import { JsonLd } from '@/components/JsonLd'
 import { faqJsonLd } from '@/lib/structured-data'
 import './partners.css'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: 'AI Implementation Partner for Consulting Firms',
   description:
     'Firmcraft works with consulting, ERP implementation, accounting, and advisory firms to assess, implement, and manage artificial intelligence for their clients, through joint delivery, subcontracted delivery, or referral.',
   alternates: { canonical: '/partners' },
-}
+})
 
 const contributions = [
   'Process redesign, with current performance measured before anything is built.',
@@ -106,7 +107,7 @@ export default function PartnersPage() {
                 ))}
               </ul>
               <p>
-                Firmcraft is led by an advisor with more than two decades in enterprise software and
+                Firmcraft is led by its principal, with more than two decades in enterprise software and
                 digital transformation, including ERP and finance programs that ran in 150
                 countries. The same person designs the process, understands the systems it runs
                 on, and builds and operates the artificial intelligence that supports it. Examples

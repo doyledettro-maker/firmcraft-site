@@ -49,8 +49,8 @@ const FAQ: { q: React.ReactNode; a: React.ReactNode }[] = [
       <>
         We monitor every deployment 24/7. The runtime auto-restarts on most failures, and we&apos;re
         paged on anything it can&apos;t recover from on its own. If you ever can&apos;t reach your
-        operator, file an urgent request on this page or text Doyle directly at (217) 303-8319 —
-        we&apos;ll have eyes on it within the hour, regardless of time of day.
+        operator, file an urgent request on this page, email hello@firmcraft.ai, or call (217)
+        303-8319. We&apos;ll have eyes on it within the hour, regardless of time of day.
       </>
     ),
   },

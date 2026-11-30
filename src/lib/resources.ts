@@ -17,6 +17,7 @@ import { hoursSavedNotDollars } from '@/content/insights/hours-saved-are-not-dol
 import { waitOrBuild } from '@/content/insights/wait-for-erp-vendor-agents-or-build-now'
 import { ownAtEnd } from '@/content/guides/what-you-should-own-when-an-ai-project-ends'
 import { readinessScorecard } from '@/content/guides/ai-readiness-scorecard-for-erp-companies'
+import { modelReview202612 } from '@/content/insights/model-review-2026-12'
 
 export const BLOG_BASE = 'https://firmcraft.ai'
 
@@ -105,6 +106,7 @@ const ALL: BlogPost[] = [
   waitOrBuild,
   ownAtEnd,
   readinessScorecard,
+  modelReview202612,
 ]
 
 /** Every visible entry, newest first; ties keep registry order. */

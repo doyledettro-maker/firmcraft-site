@@ -59,7 +59,7 @@ export default function HomePage() {
         <header className="fl-wrap">
           <nav className="fl-nav" aria-label="Primary">
             <Link className="fl-brand" href="/" aria-label="Firmcraft home">
-              <FirmcraftLogotype height={18} />
+              <FirmcraftLogotype height={22} />
             </Link>
             <div className="fl-nav-r">
               <ul>

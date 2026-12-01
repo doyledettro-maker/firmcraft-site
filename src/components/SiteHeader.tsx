@@ -47,7 +47,7 @@ export function SiteHeader({
     <header className="lh-header">
       <div className="wrap lh-row">
         <Link href="/" aria-label="Firmcraft home" className="lh-brand">
-          <FirmcraftLogotype height={18} />
+          <FirmcraftLogotype height={22} />
         </Link>
         <div className="lh-right">
           <ul className="lh-links">

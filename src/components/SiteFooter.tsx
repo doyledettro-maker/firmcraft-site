@@ -44,7 +44,7 @@ export function SiteFooter() {
         <div className="footer-grid">
           <div className="brand">
             <Link href="/" aria-label="Firmcraft home" className="lf-brand">
-              <FirmcraftLogotype height={17} />
+              <FirmcraftLogotype height={20} />
             </Link>
           </div>
 

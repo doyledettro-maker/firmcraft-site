@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { FirmcraftMark } from './home/FirmcraftMark'
+import { FirmcraftLogotype } from './home/FirmcraftLogotype'
 
 type FooterLink = { label: string; href: string; external?: boolean }
 type FooterColumn = { heading: string; links: FooterLink[] }
@@ -44,8 +44,7 @@ export function SiteFooter() {
         <div className="footer-grid">
           <div className="brand">
             <Link href="/" aria-label="Firmcraft home" className="lf-brand">
-              <FirmcraftMark size={28} color="#FFFFFF" />
-              <b>Firmcraft</b>
+              <FirmcraftLogotype height={17} />
             </Link>
           </div>
 

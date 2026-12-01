@@ -3,7 +3,7 @@ import { withShare } from '@/lib/page-meta'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 import { ContactForm } from '@/components/ContactForm'
-import { FirmcraftMark } from '@/components/home/FirmcraftMark'
+import { FirmcraftLogotype } from '@/components/home/FirmcraftLogotype'
 import './diagnostic.css'
 
 /*
@@ -183,8 +183,7 @@ export default function DiagnosticPage() {
             <aside className="dg-facts" aria-label="The Diagnostic at a glance">
               <div className="dg-facts-top">
                 <span className="dg-brand">
-                  <FirmcraftMark size={22} />
-                  <b>Firmcraft</b>
+                  <FirmcraftLogotype height={14} label="Firmcraft" />
                 </span>
                 <span className="dg-label">At a glance</span>
               </div>

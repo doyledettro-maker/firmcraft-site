@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { MobileMenu } from '@/components/MobileMenu'
 import { SiteFooter } from '@/components/SiteFooter'
 import { BookingBar } from '@/components/home/BookingBar'
-import { FirmcraftMark } from '@/components/home/FirmcraftMark'
+import { FirmcraftLogotype } from '@/components/home/FirmcraftLogotype'
 import './home-ledger.css'
 
 /*
@@ -59,8 +59,7 @@ export default function HomePage() {
         <header className="fl-wrap">
           <nav className="fl-nav" aria-label="Primary">
             <Link className="fl-brand" href="/" aria-label="Firmcraft home">
-              <FirmcraftMark size={30} />
-              <b>Firmcraft</b>
+              <FirmcraftLogotype height={18} />
             </Link>
             <div className="fl-nav-r">
               <ul>
@@ -214,8 +213,7 @@ export default function HomePage() {
               >
                 <div className="fl-lh">
                   <span className="fl-brand">
-                    <FirmcraftMark size={24} />
-                    <b>Firmcraft</b>
+                    <FirmcraftLogotype height={15} label="Firmcraft" />
                   </span>
                   <span className="fl-label">Engagement letter</span>
                 </div>

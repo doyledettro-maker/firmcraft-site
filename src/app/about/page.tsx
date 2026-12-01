@@ -93,7 +93,7 @@ export default function AboutPage() {
                 </p>
                 <p>
                   He went on to co-found a software company in 2002 and grew it from four people to
-                  twenty, and for more than two decades his career has been in enterprise software
+                  sixty, and for more than two decades his career has been in enterprise software
                   and digital transformation. He has served
                   as senior software architect and project manager on some of the largest
                   implementations in the world of a major ERP platform, many of them multinational

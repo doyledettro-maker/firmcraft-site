@@ -615,7 +615,7 @@ export default function HomePage() {
                   </div>
                   <div>
                     <span className="fl-num">2002</span>
-                    <span>Co-founded a software company and grew it from four people to twenty</span>
+                    <span>Co-founded a software company and grew it from four people to sixty</span>
                   </div>
                   <div>
                     <span className="fl-num">2007 to 2012</span>

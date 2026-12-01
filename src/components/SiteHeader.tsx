@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { FirmcraftMark } from './home/FirmcraftMark'
+import { FirmcraftLogotype } from './home/FirmcraftLogotype'
 import { MobileMenu } from './MobileMenu'
 
 // Ledger header for every inner page. Links match the homepage nav.
@@ -47,8 +47,7 @@ export function SiteHeader({
     <header className="lh-header">
       <div className="wrap lh-row">
         <Link href="/" aria-label="Firmcraft home" className="lh-brand">
-          <FirmcraftMark size={30} />
-          <b>Firmcraft</b>
+          <FirmcraftLogotype height={22} />
         </Link>
         <div className="lh-right">
           <ul className="lh-links">

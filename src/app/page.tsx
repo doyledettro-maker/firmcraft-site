@@ -21,9 +21,9 @@ import './home-ledger.css'
  */
 
 export const metadata: Metadata = {
-  title: { absolute: 'Firmcraft | AI implementation for small and mid-size companies' },
+  title: { absolute: 'Firmcraft | AI and business software for small and mid-size companies' },
   description:
-    'AI implementation for small and mid-size companies: designed, built and run inside your ERP and finance stack, from a measured baseline, by a principal trained in public accounting with more than twenty years in ERP and finance systems.',
+    'AI and business software for small and mid-size companies: selected, implemented and run inside your ERP and finance stack, from a measured baseline, by a principal trained in public accounting with more than twenty years in ERP and finance systems.',
   alternates: { canonical: '/' },
 }
 
@@ -87,9 +87,9 @@ export default function HomePage() {
                   AI that shows up in the <span className="fl-uline">P&amp;L.</span>
                 </h1>
                 <p className="fl-lede">
-                  For the CFO, controller and leadership team: AI designed, built and run inside
-                  your ERP and finance stack, from a measured baseline, by a principal trained in
-                  public accounting.
+                  For the CFO, controller and leadership team: AI and business software selected,
+                  implemented and run inside your ERP and finance stack, from a measured baseline,
+                  by a principal trained in public accounting.
                 </p>
                 <div className="fl-ctas">
                   <a className="fl-btn fl-primary" href="/diagnostic" data-cta>
@@ -574,10 +574,12 @@ export default function HomePage() {
                 </div>
                 <div className="fl-qn" id="q3">
                   <h3>
-                    <span className="fl-num">3.</span>Do you resell software?
+                    <span className="fl-num">3.</span>Do you sell software?
                   </h3>
                   <p>
-                    No. Firmcraft takes no vendor margin. If the right answer is a system you
+                    Yes, where it fits. Firmcraft implements and supports ERP and other business
+                    software, and can license it to you through vendor partner programs. Any vendor
+                    relationship is disclosed before you decide. If the right answer is a system you
                     already own, or no new system, that is the recommendation.
                   </p>
                 </div>

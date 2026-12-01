@@ -16,7 +16,7 @@ export const ORG_JSONLD = {
   url: BASE,
   logo: `${BASE}/opengraph-image`,
   description:
-    'Firmcraft provides AI implementation for small and mid-size companies: it advises on strategy, implements what the strategy requires, and manages it on an ongoing basis.',
+    'Firmcraft provides AI and business software implementation for small and mid-size companies: it advises on strategy, implements what the strategy requires, and manages it on an ongoing basis.',
   telephone: '+1-217-303-8319',
   email: 'hello@firmcraft.ai',
   address: {
@@ -32,6 +32,7 @@ export const ORG_JSONLD = {
     'AI infrastructure',
     'ERP integration',
     'ERP implementation',
+    'business software selection and licensing',
     'workflow automation',
     'AI implementation for consulting firms',
   ],

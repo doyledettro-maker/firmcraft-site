@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Firmcraft: AI implementation for small and mid-size companies'
+export const alt = 'Firmcraft: AI and business software for small and mid-size companies'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -51,7 +51,7 @@ export default async function OpengraphImage() {
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', fontSize: 22, letterSpacing: '0.08em', color: MUTE }}>
-            AI IMPLEMENTATION FOR SMALL AND MID-SIZE COMPANIES
+            AI AND BUSINESS SOFTWARE FOR SMALL AND MID-SIZE COMPANIES
           </div>
           <div
             style={{

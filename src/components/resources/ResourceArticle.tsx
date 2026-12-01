@@ -139,10 +139,12 @@ export function ResourceArticle({ section, slug }: { section: ResourceSection; s
               <aside className="post-about">
                 <p className="post-about-head">About the author</p>
                 <p>
-                  {AUTHOR.name} is the founder and principal of Firmcraft. He trained in public
-                  accounting, passed the CPA examination on his first attempt, and has more than
-                  twenty years in ERP and finance systems, including a global ERP program across 150
-                  countries. <Link href="/about">More about Doyle</Link>.
+                  {AUTHOR.name} is the founder and principal of Firmcraft. A University of Illinois
+                  accountancy graduate, he trained in public accounting, then worked in finance and
+                  operations at successful startups before building a career delivering ERP, finance
+                  and industrial software to mid-market and enterprise companies. His focus is
+                  software and automation that make businesses of every size more profitable.{' '}
+                  <Link href="/about">More about Doyle</Link>.
                 </p>
               </aside>
 

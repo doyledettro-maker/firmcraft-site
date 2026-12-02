@@ -46,7 +46,7 @@ const DELIVERABLES: { n: string; title: string; body: string }[] = [
   {
     n: '04',
     title: 'Ranked opportunities',
-    body: 'Each with expected effect, effort and risk. The list includes what is not worth doing, and why.',
+    body: 'Each with its expected effect in dollars or days, the words of the people who described the problem, effort and risk. The list includes what is not worth doing, and why.',
   },
   {
     n: '05',
@@ -83,17 +83,31 @@ const OUTLINE: { n: string; title: string; items: string[] }[] = [
   {
     n: '5',
     title: 'Opportunities, ranked',
-    items: ['Expected effect, effort and risk for each', 'Dependencies on your ERP and other systems'],
+    items: [
+      'Expected effect in dollars or days for each',
+      'Your team\'s own words beside every figure they support',
+      'Effort, risk and time to a first result',
+      'Dependencies on your ERP and other systems',
+    ],
   },
   {
     n: '6',
+    title: 'What we could not quantify',
+    items: ['Benefits we saw but could not measure, stated plainly and left out of the totals'],
+  },
+  {
+    n: '7',
     title: 'Not recommended',
     items: ['Ideas considered and set aside, with the reason'],
   },
   {
-    n: '7',
+    n: '8',
     title: 'Plan',
-    items: ['Sequence and owners', 'What to measure after each step'],
+    items: [
+      'Order of work, fastest measurable result first',
+      'Owners for each step',
+      'A test for each step that shows when it is done',
+    ],
   },
 ]
 
@@ -114,9 +128,9 @@ const PROVIDES: { k: string; v: React.ReactNode }[] = [
     k: 'Time with your team',
     v: (
       <>
-        About 10 to 15 hours in total over four weeks: a 60-minute kickoff, one 60 to 90 minute
-        working session with each process owner, 30 minutes a week with the sponsor, and a 90-minute
-        walkthrough of the finding.
+        About 10 to 15 hours in total over four weeks: a 60-minute kickoff and interview with the
+        sponsor, one 60 to 90 minute working session with each process owner, 30 minutes a week
+        with the sponsor, and a 90-minute walkthrough of the finding.
       </>
     ),
   },
@@ -143,7 +157,9 @@ const STEPS: { n: string; title: string; body: React.ReactNode }[] = [
     title: 'The work',
     body: (
       <>
-        About four weeks of inventory, measurement and review, led by the principal.
+        About four weeks of inventory, measurement and review, led by the principal. It starts
+        with the sponsor. The questions for each process owner are built from what the sponsor
+        tells us.
       </>
     ),
   },

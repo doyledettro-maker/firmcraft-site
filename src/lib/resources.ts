@@ -18,6 +18,12 @@ import { waitOrBuild } from '@/content/insights/wait-for-erp-vendor-agents-or-bu
 import { ownAtEnd } from '@/content/guides/what-you-should-own-when-an-ai-project-ends'
 import { readinessScorecard } from '@/content/guides/ai-readiness-scorecard-for-erp-companies'
 import { modelReview202612 } from '@/content/insights/model-review-2026-12'
+import { portfolioPlaybook } from '@/content/insights/one-ai-playbook-across-different-erps'
+import { postsToErp } from '@/content/insights/ai-that-posts-to-your-erp'
+import { pilotsStall } from '@/content/insights/why-ai-pilots-never-reach-production'
+import { spreadsheetClose } from '@/content/insights/the-spreadsheet-that-runs-the-close'
+import { modelChanges } from '@/content/insights/when-the-ai-model-changes'
+import { bottleneckNotModel } from '@/content/insights/the-bottleneck-is-rarely-the-model'
 
 export const BLOG_BASE = 'https://firmcraft.ai'
 
@@ -107,6 +113,12 @@ const ALL: BlogPost[] = [
   ownAtEnd,
   readinessScorecard,
   modelReview202612,
+  portfolioPlaybook,
+  postsToErp,
+  pilotsStall,
+  spreadsheetClose,
+  modelChanges,
+  bottleneckNotModel,
 ]
 
 /** Every visible entry, newest first; ties keep registry order. */

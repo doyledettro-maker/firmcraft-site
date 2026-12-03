@@ -17,7 +17,7 @@ const ROUTES: { path: string; priority: number; lastModified: string }[] = [
   { path: '/managed-ai-services', priority: 0.9, lastModified: '2026-11-05' },
   { path: '/partners', priority: 0.8, lastModified: '2026-11-26' },
   { path: '/ai-implementation-options', priority: 0.7, lastModified: '2026-11-26' },
-  { path: '/for-small-business', priority: 0.8, lastModified: '2026-09-19' },
+  { path: '/for-small-business', priority: 0.8, lastModified: '2026-12-03' },
   { path: '/work', priority: 0.8, lastModified: '2026-11-26' },
   { path: '/about', priority: 0.8, lastModified: '2026-11-26' },
   { path: '/resources', priority: 0.7, lastModified: BLOG_UPDATED },

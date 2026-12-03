@@ -56,7 +56,7 @@ export default function AdvisoryPage() {
           <div className="wrap">
             <h1>Advisory</h1>
             <p className="lede">
-              Firmcraft provides AI and business software implementation for small and mid-size companies. The firm
+              Firmcraft provides AI and business software implementation for mid-market companies running an ERP. The firm
               selects, implements and supports business software, offers managed artificial
               intelligence services and the infrastructure that supports them, builds software for
               clients to own, and it advises on the decisions that determine whether any of them is worth

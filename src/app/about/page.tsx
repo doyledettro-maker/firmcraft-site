@@ -11,7 +11,7 @@ import './about.css'
 export const metadata: Metadata = withShare({
   title: 'About',
   description:
-    'Firmcraft provides AI and business software implementation for small and mid-size companies, combining business process, industry, and enterprise systems experience with hands-on technical implementation.',
+    'Firmcraft provides AI and business software implementation for mid-market companies running an ERP, combining business process, industry, and enterprise systems experience with hands-on technical implementation.',
   alternates: { canonical: '/about' },
 })
 
@@ -50,7 +50,7 @@ export default function AboutPage() {
               <div>
                 <h1>About Firmcraft</h1>
                 <p className="lede">
-                  Firmcraft provides AI and business software implementation for small and mid-size companies: strategy,
+                  Firmcraft provides AI and business software implementation for mid-market companies running an ERP: strategy,
                   implementation and ongoing management, working with owners, executive teams and
                   finance leaders.
                 </p>

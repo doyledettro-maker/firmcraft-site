@@ -120,7 +120,7 @@ export default function AiImplementationOptionsPage() {
             <div className="pkg-head">
               <h2>Where Firmcraft fits</h2>
               <p>
-                Firmcraft provides AI and business software implementation for small and mid-size companies, as a managed
+                Firmcraft provides AI and business software implementation for mid-market companies running an ERP, as a managed
                 AI partner. The client owns the software built for it, under
                 the arrangement described in{' '}
                 <Link href="/adaptable-software">Adaptable Software</Link>. Client data stays in the

@@ -90,7 +90,7 @@ section.fl-block { padding-block: 72px; }
 .fl-block-head p { color: var(--ink-2); font-size: 17px; max-width: 52ch; }
 
 /* audience doors */
-.fl-doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.fl-doors { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 .fl-door { background: var(--sheet); border: 1px solid var(--rule); border-top: 2px solid var(--ink); padding: 24px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 12px; min-width: 0; }
 .fl-door h3 { font-size: 22px; line-height: 1.18; }
 .fl-door p { color: var(--ink-2); font-size: 15px; }

@@ -30,10 +30,10 @@ relationship is disclosed before a recommendation.
 
 ## Small business
 Small, owner-led businesses are served separately from the mid-market practice.
-- [Firmcraft for small business](https://firmcraft.ai/for-small-business): a managed AI agent, operated by Firmcraft, that takes routine administrative work off owner-led businesses; results from Rumble Bee Tree Service and Century Dental of Huntley
+- [Firmcraft for small business](https://firmcraft.ai/for-small-business): a managed AI agent, operated by Firmcraft, that takes routine administrative work off owner-led businesses; results from Rumble Bee Tree Service, Century Dental of Huntley and Drewitt Golf
 
 ## Trust
-- [Selected Work](https://firmcraft.ai/work): Rumble Bee Tree Service (Springfield, Illinois), Dr. Sarah Carlson of Century Dental of Huntley (Huntley, Illinois), the AI-PSM process safety platform, of which Doyle Dettro is Chief Technology Officer, and Predictium, which he founded
+- [Selected Work](https://firmcraft.ai/work): Rumble Bee Tree Service (Springfield, Illinois), Dr. Sarah Carlson of Century Dental of Huntley (Huntley, Illinois), Drewitt Golf (Jacksonville, Florida), the AI-PSM process safety platform, of which Doyle Dettro is Chief Technology Officer, and Predictium, which he founded
 - [About](https://firmcraft.ai/about): founder background (passed the CPA examination; more than twenty years in ERP and finance systems, including a finance architecture program across 150 countries; Chief Technology Officer of AI-PSM; founder of Predictium) and operating principles
 
 ## Resources

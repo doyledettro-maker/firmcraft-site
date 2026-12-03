@@ -72,6 +72,12 @@ export default function ForSmallBusinessPage() {
                 returned to their core roles, so the practice did not have to hire two people, about
                 $160,000 a year, and reimbursement cash now arrives 20 days sooner.
               </p>
+              <h3>Drewitt Golf</h3>
+              <p>
+                Golf instruction from Brett Drewitt, a Korn Ferry Tour winner, in Jacksonville,
+                Florida. Firmcraft fully automated marketing, lesson bookings and payment
+                operations, and lesson revenue has grown 10x.
+              </p>
               <p>
                 More detail is in <Link href="/work">Selected Work</Link>.
               </p>

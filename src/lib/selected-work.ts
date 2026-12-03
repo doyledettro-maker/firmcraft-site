@@ -1,6 +1,6 @@
 /**
  * Selected work, shared by /work and the homepage section.
- * Every fact here was confirmed by Doyle (Nov 26, 2026; results figures Nov 28), including permission
+ * Every fact here was confirmed by Doyle (Nov 26, 2026; results figures Nov 28; Drewitt Golf Dec 3), including permission
  * to name each client. Do not add details that have not been confirmed.
  */
 export type WorkEntry = {
@@ -38,6 +38,19 @@ export const selectedWork: WorkEntry[] = [
       'Not every engagement ends with Firmcraft delivering a system. Dr. Sarah Carlson is a dentist and the primary partner of Century Dental of Huntley. Firmcraft introduced her to the practical use of artificial intelligence, and she has since automated the practice’s insurance reimbursement work with insurance companies herself. That change freed the receptionist and a dental assistant to return to the work their roles are meant for.',
       'Because both staff returned to their core roles, the practice did not have to hire two people to fill the gap, a cost of about $160,000 a year. Cash from insurance reimbursements now arrives 20 days sooner.',
     ],
+  },
+  {
+    id: 'drewitt-golf',
+    kind: 'Client engagement',
+    title: 'Drewitt Golf',
+    place: 'Jacksonville, Florida',
+    summary:
+      'Golf instruction from Brett Drewitt, a Korn Ferry Tour winner. Marketing, lesson bookings and payments now run fully automated, and lesson revenue has grown 10x.',
+    body: [
+      'Drewitt Golf offers short-game instruction from Brett Drewitt, a Korn Ferry Tour winner: private lessons, small-group clinics and week-long club residencies.',
+      'Firmcraft fully automated the business’s marketing, lesson bookings and payment operations. Lesson revenue has grown 10x.',
+    ],
+    link: { href: 'https://drewittgolf.com', label: 'drewittgolf.com' },
   },
   {
     id: 'ai-psm',

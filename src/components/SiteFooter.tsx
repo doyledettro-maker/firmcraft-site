@@ -14,7 +14,6 @@ const COLUMNS: FooterColumn[] = [
       { label: 'Data Sovereignty', href: '/sovereignty' },
       { label: 'Adaptable Software', href: '/adaptable-software' },
       { label: 'Commissioned Software', href: '/commissioned-software' },
-      { label: 'For Small Business', href: '/for-small-business' },
       { label: 'Partner Firms', href: '/partners' },
     ],
   },
@@ -28,6 +27,10 @@ const COLUMNS: FooterColumn[] = [
       { label: 'Contact', href: '/contact' },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/doyledettro', external: true },
     ],
+  },
+  {
+    heading: 'Small business',
+    links: [{ label: 'Firmcraft for small business', href: '/for-small-business' }],
   },
   {
     heading: 'Related',

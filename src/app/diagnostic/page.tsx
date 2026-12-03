@@ -338,36 +338,6 @@ export default function DiagnosticPage() {
           </div>
         </section>
 
-        <section className="dg-sec" id="results">
-          <div className="wrap">
-            <div className="dg-head">
-              <span className="dg-label">Results from earlier work</span>
-              <h2>Measured before, stated after.</h2>
-              <p>
-                Two client results, each stated against how the work ran before. More detail is in{' '}
-                <a href="/work">Selected Work</a>.
-              </p>
-            </div>
-            <dl className="dg-provide dg-results">
-              <div>
-                <dt>Rumble Bee Tree Service</dt>
-                <dd>
-                  <span className="dg-metric">3x</span> capacity for revenue work. Quotes,
-                  contracts and invoices moved from paper to an AI agent the owner runs from his
-                  phone.
-                </dd>
-              </div>
-              <div>
-                <dt>Dr. Sarah Carlson, Century Dental of Huntley</dt>
-                <dd>
-                  <span className="dg-metric">About $160,000 a year</span> in hiring avoided, and
-                  insurance reimbursement cash 20 days sooner, after the practice automated its
-                  reimbursement work.
-                </dd>
-              </div>
-            </dl>
-          </div>
-        </section>
 
         <section className="dg-sec" id="steps">
           <div className="wrap">

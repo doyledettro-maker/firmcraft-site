@@ -21,14 +21,14 @@ import './home-ledger.css'
  */
 
 export const metadata: Metadata = {
-  title: { absolute: 'Firmcraft | AI implementation for small and mid-size companies' },
+  title: { absolute: 'Firmcraft | AI and business software for mid-market companies' },
   description:
-    'AI implementation for small and mid-size companies: designed, built and run inside your ERP and finance stack, from a measured baseline, by a principal trained in public accounting with more than twenty years in ERP and finance systems.',
+    'AI and business software for mid-market companies running an ERP: selected, implemented and run inside your ERP and finance stack, from a measured baseline, by a principal trained in public accounting with more than twenty years in ERP and finance systems.',
   alternates: { canonical: '/' },
 }
 
 // Change this date whenever the homepage copy changes.
-const UPDATED = { iso: '2026-11-28', label: 'November 28, 2026' }
+const UPDATED = { iso: '2026-12-03', label: 'December 3, 2026' }
 
 const CONTINUITY_SHORT = 'Documentation, source and your own admin access ship with every system.'
 
@@ -39,6 +39,7 @@ const NAV = [
   { label: 'Private equity', href: '#pe' },
   { label: 'Resources', href: '/resources' },
   { label: 'About', href: '/about' },
+  { label: 'Small business', href: '/for-small-business' },
 ]
 
 const MOBILE_NAV = [
@@ -50,6 +51,7 @@ const MOBILE_NAV = [
   { label: 'Selected Work', href: '/work' },
   { label: 'Resources', href: '/resources' },
   { label: 'About', href: '/about' },
+  { label: 'Small business', href: '/for-small-business' },
 ]
 
 export default function HomePage() {
@@ -81,14 +83,14 @@ export default function HomePage() {
           <div className="fl-wrap">
             <div className="fl-hero" id="top">
               <div className="fl-hero-copy">
-                <span className="fl-label">Mid-size companies running an ERP</span>
+                <span className="fl-label">Mid-market companies running an ERP</span>
                 <h1>
                   AI that shows up in the <span className="fl-uline">P&amp;L.</span>
                 </h1>
                 <p className="fl-lede">
-                  For the CFO, controller and leadership team: AI designed, built and run inside
-                  your ERP and finance stack, from a measured baseline, by a principal trained in
-                  public accounting.
+                  For the CFO, controller and leadership team: AI and business software selected,
+                  implemented and run inside your ERP and finance stack, from a measured baseline,
+                  by a principal trained in public accounting.
                 </p>
                 <div className="fl-ctas">
                   <a className="fl-btn fl-primary" href="/diagnostic" data-cta>
@@ -99,8 +101,8 @@ export default function HomePage() {
                   </a>
                 </div>
                 <p className="fl-for">
-                  For <a href="#doors">CFOs and controllers</a>, <a href="#pe">private equity</a>,
-                  and <a href="#doors">owners of smaller businesses</a>.
+                  For <a href="#doors">CFOs and controllers</a> and{' '}
+                  <a href="#pe">private equity operating partners</a>.
                 </p>
               </div>
 
@@ -150,7 +152,7 @@ export default function HomePage() {
               </div>
               <div className="fl-doors">
                 <article className="fl-door">
-                  <span className="fl-label">Mid-size companies on an ERP</span>
+                  <span className="fl-label">Mid-market companies on an ERP</span>
                   <h3>&ldquo;I need AI I can defend to an auditor.&rdquo;</h3>
                   <p>Automation on your ERP and finance stack, with approvals, logs and a measured baseline.</p>
                   <a className="fl-link" href="#controls">
@@ -165,18 +167,11 @@ export default function HomePage() {
                     See the portfolio review
                   </a>
                 </article>
-                <article className="fl-door">
-                  <span className="fl-label">Owners of smaller businesses</span>
-                  <h3>&ldquo;My people are buried in admin.&rdquo;</h3>
-                  <p>
-                    Quotes, contracts and invoices, handed to an AI agent you run from your phone.
-                    Same principal, same measured baseline.
-                  </p>
-                  <a className="fl-link" href="/diagnostic">
-                    Talk about your business
-                  </a>
-                </article>
               </div>
+              <p className="fl-for">
+                Run a smaller, owner-led business? Firmcraft offers a separate managed service for
+                you: <Link href="/for-small-business">Firmcraft for small business</Link>.
+              </p>
             </div>
           </section>
 
@@ -295,58 +290,9 @@ export default function HomePage() {
           <section className="fl-block" id="results" style={{ paddingTop: 0 }}>
             <div className="fl-wrap">
               <div className="fl-block-head">
-                <h2>Results, stated plainly.</h2>
+                <h2>What the founder is building.</h2>
               </div>
               <div className="fl-results">
-                <p className="fl-label fl-rgroup">Small-business engagements</p>
-                <article className="fl-case">
-                  <span className="fl-tag">Field services business</span>
-                  <div>
-                    <span className="fl-metric">3x</span>
-                    <span className="fl-mlab">capacity for revenue work</span>
-                  </div>
-                  <h3>Rumble Bee Tree Service</h3>
-                  <dl className="fl-ba">
-                    <div className="fl-b">
-                      <dt>Before</dt>
-                      <dd>
-                        The owner split his week between tree work, paperwork and hand-delivering
-                        contracts.
-                      </dd>
-                    </div>
-                    <div className="fl-a">
-                      <dt>After</dt>
-                      <dd>
-                        Quotes, contracts and invoices run electronically through an AI agent on his
-                        phone. Capacity for revenue-generating activity tripled.
-                      </dd>
-                    </div>
-                  </dl>
-                </article>
-                <article className="fl-case">
-                  <span className="fl-tag">Dental practice, capability building</span>
-                  <div>
-                    <span className="fl-metric">$160k</span>
-                    <span className="fl-mlab">a year in hiring avoided</span>
-                  </div>
-                  <h3>Dr. Sarah Carlson, Century Dental of Huntley</h3>
-                  <dl className="fl-ba">
-                    <div className="fl-b">
-                      <dt>Before</dt>
-                      <dd>Insurance reimbursement work took up the receptionist and a dental assistant.</dd>
-                    </div>
-                    <div className="fl-a">
-                      <dt>After</dt>
-                      <dd>
-                        Once Firmcraft introduced practical AI, Dr. Carlson automated it herself. Both
-                        staff returned to their core roles, so the practice did not have to hire 2
-                        people to fill the gap, about $160,000 a year. Cash from insurance
-                        reimbursements now arrives 20 days sooner.
-                      </dd>
-                    </div>
-                  </dl>
-                </article>
-                <p className="fl-label fl-rgroup">Being built by the founder</p>
                 <article className="fl-case fl-feature">
                   <span className="fl-tag">Being built as CTO, in a regulated industry</span>
                   <h3>AI-PSM</h3>
@@ -572,10 +518,12 @@ export default function HomePage() {
                 </div>
                 <div className="fl-qn" id="q3">
                   <h3>
-                    <span className="fl-num">3.</span>Do you resell software?
+                    <span className="fl-num">3.</span>Do you sell software?
                   </h3>
                   <p>
-                    No. Firmcraft takes no vendor margin. If the right answer is a system you
+                    Yes, where it fits. Firmcraft implements and supports ERP and other business
+                    software, and can license it to you through vendor partner programs. Any vendor
+                    relationship is disclosed before you decide. If the right answer is a system you
                     already own, or no new system, that is the recommendation.
                   </p>
                 </div>

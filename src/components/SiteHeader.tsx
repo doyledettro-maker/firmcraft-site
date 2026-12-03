@@ -10,6 +10,7 @@ const NAV_ITEMS: { label: string; href: string; key: string }[] = [
   { label: 'Private equity', href: '/#pe', key: 'pe' },
   { label: 'Resources', href: '/resources', key: 'resources' },
   { label: 'About', href: '/about', key: 'about' },
+  { label: 'Small business', href: '/for-small-business', key: 'for-small-business' },
 ]
 
 const MOBILE_ITEMS = [
@@ -21,6 +22,7 @@ const MOBILE_ITEMS = [
   { label: 'Private equity', href: '/#pe' },
   { label: 'Resources', href: '/resources' },
   { label: 'About', href: '/about' },
+  { label: 'Small business', href: '/for-small-business' },
 ]
 
 export type SiteHeaderCurrent =

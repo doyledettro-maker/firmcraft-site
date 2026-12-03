@@ -106,7 +106,7 @@ export const waitOrBuild: BlogPost = {
     },
     {
       type: 'p',
-      text: "Firmcraft does not resell ERP software or AI products. Sorting this list for a specific company is part of the [Diagnostic](/diagnostic), which measures the current work and recommends what to build, what to wait for and what to leave alone.",
+      text: "Firmcraft discloses any vendor relationship before it recommends a product. Sorting this list for a specific company is part of the [Diagnostic](/diagnostic), which measures the current work and recommends what to build, what to wait for and what to leave alone.",
     },
   ],
   related: [

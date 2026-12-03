@@ -40,7 +40,7 @@ const SERVICES = [
 export const metadata: Metadata = withShare({
   title: 'Advisory Services',
   description:
-    'Advisory, managed AI services, infrastructure, and commissioned software for organizations bringing artificial intelligence into their operations.',
+    'Advisory, business software, managed AI services, infrastructure, and commissioned software for organizations bringing artificial intelligence into their operations.',
   alternates: { canonical: '/advisory' },
 })
 
@@ -56,9 +56,10 @@ export default function AdvisoryPage() {
           <div className="wrap">
             <h1>Advisory</h1>
             <p className="lede">
-              Firmcraft provides AI implementation for small and mid-size companies. The firm
-              offers managed artificial intelligence services, the infrastructure that supports them, and software built for clients to
-              own, and it advises on the decisions that determine whether any of them is worth
+              Firmcraft provides AI and business software implementation for mid-market companies running an ERP. The firm
+              selects, implements and supports business software, offers managed artificial
+              intelligence services and the infrastructure that supports them, builds software for
+              clients to own, and it advises on the decisions that determine whether any of them is worth
               undertaking.
             </p>
           </div>
@@ -197,14 +198,16 @@ export default function AdvisoryPage() {
         <section className="sec">
           <div className="wrap">
             <div className="pkg-head">
-              <h2>Independence</h2>
+              <h2>Software and vendor relationships</h2>
               <p>
-                Firmcraft does not resell software and does not receive vendor margin. This is a
-                deliberate constraint on the business model rather than a statement of preference.
+                Firmcraft selects, implements and supports business software, including ERP and the
+                mid-market applications around it, as well as artificial intelligence. Where it
+                suits the client, Firmcraft may license that software through vendor partner
+                programs.
               </p>
               <p>
-                The practical consequence is that recommendations are not shaped by a vendor
-                relationship. Where the appropriate answer is a system the client already owns, a
+                Any vendor relationship that bears on a recommendation is disclosed before the
+                client decides. Where the appropriate answer is a system the client already owns, a
                 change to process rather than technology, or no action at all, that is what
                 Firmcraft recommends.
               </p>

@@ -179,11 +179,13 @@ export default function PartnersPage() {
         <section className="sec">
           <div className="wrap">
             <div className="pkg-head">
-              <h2>Independence</h2>
+              <h2>Software licensing on partner projects</h2>
               <p>
-                Firmcraft&apos;s partner arrangements are with advisory firms. Firmcraft does not
-                resell software or receive vendor margin, and these arrangements do not change
-                that. The method Firmcraft follows in each engagement is described in{' '}
+                Firmcraft works with advisory firms and with software vendors, and may resell
+                software through vendor partner programs. On a partner firm&apos;s project, software
+                licensing stays with the partner firm unless both firms agree otherwise, and any
+                vendor relationship is disclosed to the client. The method Firmcraft follows in each
+                engagement is described in{' '}
                 <Link href="/how-we-work">How We Work</Link>.
               </p>
             </div>

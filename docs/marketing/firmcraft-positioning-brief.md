@@ -5,6 +5,27 @@
 **Scope:** Entire firmcraft.ai site (6 pages)
 **Author:** Cowork session, from Doyle's repositioning direction
 
+## Revision, Dec 3, 2026: small business kept separate
+
+Doyle, Dec 3, 2026: "I don't want to put prices on the website; also, I want to make a clear segregation between small business and middle market in our marketing going forward."
+
+- The firm description is mid-market only: "AI and business software for mid-market companies running an ERP." Never "small and mid-size companies" as one audience.
+- Homepage, Diagnostic, Advisory and Resources speak to mid-market finance leaders and PE operating partners. Small business appears there only as one link out.
+- Small business has its own page (/for-small-business), its own message (a managed AI agent for owner-led businesses), its own call to action (Contact, not the Diagnostic) and its own results (Rumble Bee, Century Dental).
+- No prices anywhere on the site.
+
+## Revision, Dec 1, 2026: software resale
+
+Doyle, Dec 1, 2026: Firmcraft will likely become a Microsoft Partner and a reseller of other mid-market solutions, so the site should support software alongside AI as the main focus.
+
+This supersedes "Firmcraft does not sell software" in section 1, "No reseller margin" in point 2, and the draft principle in section 6. The rule is now **disclosure, not abstention**:
+
+- Firmcraft selects, implements and supports business software (ERP and the mid-market applications around it) alongside AI, and may license it through vendor partner programs.
+- Any vendor relationship that bears on a recommendation is disclosed before the client decides.
+- A system the client already owns, a process change, or no action is still the recommendation when it is the right answer.
+- On a partner firm's project, licensing stays with the partner firm unless both firms agree otherwise.
+- Vendor names and partner logos still stay off the site until a program grants them and Doyle approves.
+
 ---
 
 ## 1. What changed

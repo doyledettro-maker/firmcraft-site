@@ -11,7 +11,7 @@ import './about.css'
 export const metadata: Metadata = withShare({
   title: 'About',
   description:
-    'Firmcraft provides AI implementation for small and mid-size companies, combining business process, industry, and enterprise systems experience with hands-on technical implementation.',
+    'Firmcraft provides AI and business software implementation for mid-market companies running an ERP, combining business process, industry, and enterprise systems experience with hands-on technical implementation.',
   alternates: { canonical: '/about' },
 })
 
@@ -27,9 +27,9 @@ const principles = [
       "Client data remains within the client's environment unless there is a specific reason for it not to, the client has agreed, and the terms have been reviewed.",
   },
   {
-    title: 'Independence',
+    title: 'Disclosed vendor relationships',
     body:
-      'Firmcraft does not resell software and does not take vendor margin. Recommendations are not shaped by vendor relationships.',
+      'Firmcraft implements and supports business software as well as AI, and may resell software from vendors it partners with. Any vendor relationship that bears on a recommendation is disclosed before the client decides. Where a system the client already owns is the right answer, that is the recommendation.',
   },
   {
     title: 'Continuity of engagement',
@@ -50,7 +50,7 @@ export default function AboutPage() {
               <div>
                 <h1>About Firmcraft</h1>
                 <p className="lede">
-                  Firmcraft provides AI implementation for small and mid-size companies: strategy,
+                  Firmcraft provides AI and business software implementation for mid-market companies running an ERP: strategy,
                   implementation and ongoing management, working with owners, executive teams and
                   finance leaders.
                 </p>

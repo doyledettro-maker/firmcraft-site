@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getContact, updateContact } from '@/lib/db/contacts'
 import { logCorrespondence } from '@/lib/db/correspondence'
+import { verifyClickDestination } from '@/lib/outreach'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -20,10 +21,16 @@ function safeDestination(raw: string | null): string {
 
 export async function GET(req: Request, { params }: { params: { id: string } }) {
   const url = new URL(req.url)
-  const destination = safeDestination(url.searchParams.get('u'))
+  const requested = safeDestination(url.searchParams.get('u'))
+  const signed = verifyClickDestination(params.id, requested, url.searchParams.get('s'))
+  // Unsigned links: only links sent before signing existed. Those still
+  // redirect, but only for a real contact (checked below); anything else lands
+  // on the Firmcraft site instead of an arbitrary URL.
+  let destination = signed ? requested : FALLBACK_DESTINATION
 
   try {
     const contact = await getContact(params.id)
+    if (contact && !signed) destination = requested
     if (contact) {
       const userAgent = req.headers.get('user-agent') ?? ''
       const ip =

@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
 import { clerkClient } from '@clerk/nextjs/server'
+import { getSupabaseAdmin, isSupabaseConfigured } from '@/lib/supabase'
+import { isStaffUser } from '@/lib/staff'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -41,9 +43,8 @@ export function OPTIONS() {
 }
 
 // Sliding-window throttle. In-memory, so it's per serverless instance and
-// resets on cold start — best-effort, not a hard guarantee. Good enough while
-// the code space (4–6 digits) only has a handful of live codes; the durable
-// per-code lockout table is the documented v2 upgrade.
+// resets on cold start. It is the first, cheap layer; the durable limit below
+// is the real one.
 const WINDOW_MS = 60_000
 const MAX_PER_IP = 8
 const MAX_GLOBAL = 30
@@ -61,6 +62,60 @@ function throttled(ip: string): boolean {
   // Don't let the map grow unboundedly across a long-lived instance.
   if (attemptsByIp.size > 1000) attemptsByIp.clear()
   return false
+}
+
+// Durable limit, shared by every serverless instance: failed attempts are
+// recorded in public.code_login_attempts (migration 20261206000000) and
+// counted over a 15-minute window, per IP and across all IPs. With 6-digit
+// codes this caps a blind search at roughly 2,400 guesses a day across the
+// whole internet. If the table isn't there yet (migration not applied) the
+// route logs it and falls back to the in-memory throttle above.
+const DURABLE_WINDOW_MS = 15 * 60_000
+const DURABLE_MAX_FAILS_PER_IP = 10
+const DURABLE_MAX_FAILS_GLOBAL = 25
+
+async function durablyThrottled(ip: string): Promise<boolean> {
+  if (!isSupabaseConfigured()) return false
+  try {
+    const db = getSupabaseAdmin()
+    const since = new Date(Date.now() - DURABLE_WINDOW_MS).toISOString()
+    const [global, perIp] = await Promise.all([
+      db
+        .from('code_login_attempts')
+        .select('id', { count: 'exact', head: true })
+        .eq('succeeded', false)
+        .gte('created_at', since),
+      db
+        .from('code_login_attempts')
+        .select('id', { count: 'exact', head: true })
+        .eq('succeeded', false)
+        .eq('ip', ip)
+        .gte('created_at', since),
+    ])
+    if (global.error || perIp.error) {
+      console.error('[code-login] durable throttle unavailable', global.error ?? perIp.error)
+      return false
+    }
+    return (
+      (global.count ?? 0) >= DURABLE_MAX_FAILS_GLOBAL ||
+      (perIp.count ?? 0) >= DURABLE_MAX_FAILS_PER_IP
+    )
+  } catch (err) {
+    console.error('[code-login] durable throttle unavailable', err)
+    return false
+  }
+}
+
+async function recordAttempt(ip: string, succeeded: boolean): Promise<void> {
+  if (!isSupabaseConfigured()) return
+  try {
+    const { error } = await getSupabaseAdmin()
+      .from('code_login_attempts')
+      .insert({ ip, succeeded })
+    if (error) console.error('[code-login] could not record attempt', error)
+  } catch (err) {
+    console.error('[code-login] could not record attempt', err)
+  }
 }
 
 async function findUserIdByCode(code: string): Promise<string | null> {
@@ -93,8 +148,8 @@ export async function POST(req: Request) {
 
   const ip =
     req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
-  if (throttled(ip)) {
-    return respond({ error: 'Too many attempts. Wait a minute and try again.' }, 429)
+  if (throttled(ip) || (await durablyThrottled(ip))) {
+    return respond({ error: 'Too many attempts. Wait a few minutes and try again.' }, 429)
   }
 
   let code = ''
@@ -107,10 +162,14 @@ export async function POST(req: Request) {
 
   try {
     const userId = CODE_RE.test(code) ? await findUserIdByCode(code) : null
-    if (!userId) {
+    // Staff accounts never sign in by code: a guessed code would otherwise open
+    // the back office. Treated exactly like an unknown code.
+    if (!userId || isStaffUser(userId)) {
       console.warn(`[code-login] rejected attempt from ${ip}`)
+      await recordAttempt(ip, false)
       return respond({ error: 'Code not recognized' }, 401)
     }
+    await recordAttempt(ip, true)
 
     const client = await clerkClient()
     const token = await client.signInTokens.createSignInToken({

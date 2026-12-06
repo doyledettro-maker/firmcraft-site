@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
+import { isStaffUser, staffUserIds } from '@/lib/staff'
 
 // ---------------------------------------------------------------------------
 // Subdomain routing (architecture §1.6)
@@ -263,8 +264,22 @@ async function handle(
       }
 
       // The board route and its data API forward normally with tenant headers.
-      if (path === '/dispatch' || path.startsWith('/dispatch/') || path.startsWith('/api/')) {
+      // Only the dispatch API: every other /api/* route is Firmcraft-internal
+      // (CRM, outreach send, opportunities, settings) and must never be
+      // reachable from a contractor's host.
+      if (
+        path === '/dispatch' ||
+        path.startsWith('/dispatch/') ||
+        path === '/api/dispatch' ||
+        path.startsWith('/api/dispatch/')
+      ) {
         return withTenantHeaders(req, sub, tenant.id)
+      }
+
+      // Any other API path on a tenant host: refuse outright (a redirect to an
+      // HTML board would confuse API callers).
+      if (path.startsWith('/api/')) {
+        return NextResponse.json({ error: 'Not found' }, { status: 404 })
       }
 
       // Anything else is an internal-admin surface — bounce to the board rather
@@ -295,8 +310,30 @@ export default clerkConfigured
       // re-applying the admin /login bounce would send a wrong-tenant user to
       // the internal sign-in instead of handle()'s tenant-scoped flow.
       const { surface } = classifyHost(req.headers.get('host') ?? '')
-      if (surface !== 'tenant-client' && !isPublicRoute(req) && !userId) {
-        return NextResponse.redirect(new URL('/login', req.url))
+      if (surface !== 'tenant-client' && !isPublicRoute(req)) {
+        if (!userId) {
+          return NextResponse.redirect(new URL('/login', req.url))
+        }
+        // Signed in is not enough: the same Clerk instance holds contractor
+        // org members and mobile field employees. Only Firmcraft staff may use
+        // the internal surfaces (see lib/staff.ts). Sign-in pages stay public
+        // above, so a non-staff user is never looped.
+        if (!isStaffUser(userId)) {
+          if (staffUserIds().size === 0) {
+            console.error('[middleware] ADMIN_STAFF_USER_IDS is not set; refusing all admin access')
+          }
+          if (req.nextUrl.pathname.startsWith('/api/')) {
+            return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+          }
+          const message =
+            surface === 'login-app'
+              ? 'You are signed in, but this account does not have access here. Open your company dispatch address (yourcompany.firmcraft.ai) or contact Firmcraft.'
+              : 'This area is for Firmcraft staff only.'
+          return new NextResponse(message, {
+            status: 403,
+            headers: { 'content-type': 'text/plain; charset=utf-8' },
+          })
+        }
       }
       return routed
     })

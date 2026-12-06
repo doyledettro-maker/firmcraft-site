@@ -1,13 +1,14 @@
 import { NextResponse } from 'next/server'
 import { auth } from '@clerk/nextjs/server'
 import { getClientHealthOverview } from '@/lib/db/health-beacons'
+import { isStaffUser } from '@/lib/staff'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
 /**
- * Authorize a read: an authenticated Clerk session (the admin browser) OR a
+ * Authorize a read: a Firmcraft staff Clerk session (the admin browser) OR a
  * `Bearer <BEACON_TOKEN>` for server-to-server callers (the Hermes client-health
  * skill). The route is listed as public in middleware so the bearer path isn't
  * pre-empted by a login redirect; this function is the real gate.
@@ -15,7 +16,7 @@ export const revalidate = 0
 async function authorized(req: Request): Promise<boolean> {
   try {
     const { userId } = await auth()
-    if (userId) return true
+    if (isStaffUser(userId)) return true
   } catch {
     // Clerk not configured / no session — fall through to token check.
   }

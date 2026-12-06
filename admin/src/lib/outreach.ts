@@ -109,9 +109,14 @@ function escapeHtml(s: string): string {
 export function renderEmailHtml(contact: Contact): string {
   const body = contact.emailBody ?? ''
   const escaped = escapeHtml(body).replace(/\r\n/g, '\n')
-  const withLinks = escaped.replace(HTTP_LINK_RE, (url) => {
-    const tracked = buildClickUrl(contact.id, url)
-    return `<a href="${tracked}" style="color:#2A5BD7;text-decoration:underline">${url}</a>`
+  // The regex runs on escaped text, so undo the escaping before signing (a
+  // link with "&" was otherwise signed and redirected as "&amp;"), stop at an
+  // escaped quote or bracket, and escape the tracked URL for the href.
+  const withLinks = escaped.replace(HTTP_LINK_RE, (match) => {
+    const shown = match.split(/&(?:quot|#39|lt|gt);/)[0]
+    const rest = match.slice(shown.length)
+    const tracked = buildClickUrl(contact.id, shown.replace(/&amp;/g, '&'))
+    return `<a href="${escapeHtml(tracked)}" style="color:#2A5BD7;text-decoration:underline">${shown}</a>${rest}`
   })
   const html = withLinks.split(/\n{2,}/).map((para) => {
     const lines = para.split('\n').map((line) => line.trim()).join('<br/>')

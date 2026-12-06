@@ -76,7 +76,7 @@
 .fl-ledger tfoot td { border-bottom: 0; padding-top: 14px; padding-bottom: 16px; font-weight: 600; }
 .fl-ledger tfoot .fl-total { font-family: var(--mono); border-bottom: 4px double var(--ink); display: inline-block; padding-bottom: 2px; }
 
-.fl-proof { background: var(--sheet); border: 1px solid var(--rule); border-top: 2px solid var(--ink); display: grid; grid-template-columns: repeat(5, 1fr); }
+.fl-proof { background: var(--sheet); border: 1px solid var(--rule); border-top: 2px solid var(--ink); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .fl-proof .fl-cell { padding: 18px; border-left: 1px solid var(--rule-soft); min-width: 0; }
 .fl-proof .fl-cell:first-child { border-left: 0; }
 .fl-proof .fl-num { display: block; color: var(--green); font-size: 12px; }
@@ -234,7 +234,6 @@ section.fl-block { padding-block: 72px; }
   .fl-proof { grid-template-columns: 1fr 1fr; }
   .fl-proof .fl-cell:nth-child(odd) { border-left: 0; }
   .fl-proof .fl-cell:nth-child(n+3) { border-top: 1px solid var(--rule-soft); }
-  .fl-proof .fl-cell:last-child { grid-column: 1 / -1; }
   .fl-coa-row { grid-template-columns: 56px 1fr; gap: 4px 14px; }
   .fl-coa-row p { grid-column: 2; }
   .fl-notes { columns: 1; }
@@ -295,7 +294,17 @@ section.fl-block { padding-block: 72px; }
 
 /* the mobile menu replaces the inline links from tablet width down */
 @media (max-width: 767px) { .fl-nav-r ul { display: none; } }
-@media (min-width: 768px) and (max-width: 900px) { .fl-nav-r ul { display: flex; gap: 16px; font-size: 14px; } }
+@media (min-width: 768px) and (max-width: 900px) { .fl-nav-r ul { display: flex; gap: 14px; font-size: 14px; } .fl-nav-r { gap: 16px; } .fl-nav-r ul li:nth-child(5), .fl-nav-r ul li:nth-child(7) { display: none; } }
+@media (min-width: 901px) and (max-width: 1180px) { .fl-nav-r ul { gap: 14px; font-size: 14px; } .fl-nav-r { gap: 18px; } }
+
+/* buttons and nav links never wrap to two lines (Hallmark audit, Dec 6) */
+.fl-btn, .fl-nav-r ul a, .fl-link { white-space: nowrap; }
+@media (max-width: 360px) { .fl-nav .fl-btn { padding: 9px 10px; font-size: 13px; } }
+@media (max-width: 420px) { .fl-link { white-space: normal; } }
+
+/* services and controls share one block: the account list sits beside the diagram */
+.fl-controls .fl-coa-row { grid-template-columns: 56px 1fr; gap: 4px 14px; }
+.fl-controls .fl-coa-row p { grid-column: 2; }
 
 /* booking bar: room under the page so the footer is never covered.
    The site has no cookie banner or chat widget today; if one is added,

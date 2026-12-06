@@ -5,6 +5,8 @@ import {
   fetchCompanyAnswers,
   fetchIndividualAnswers,
 } from '@/lib/survey-tokens'
+import { getSupabaseAdmin } from '@/lib/supabase'
+import { sendResumeLink, sessionCookieHeader, sessionEmail, startSession } from '@/lib/survey-session'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -65,23 +67,52 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: `Invitation ${status.reason}.` }, { status: 404 })
     }
 
+    const token = status.token.token
+    const email = body.email.trim().toLowerCase()
+    const signedInAs = await sessionEmail(req, token)
+
+    // Typing an email that is already registered, from a browser that isn't
+    // signed in as that person, must not reveal or take over their answers:
+    // email them a one-time link instead.
+    if (signedInAs !== email) {
+      const { data: existing, error: lookupError } = await getSupabaseAdmin()
+        .from('survey_respondents')
+        .select('email')
+        .eq('token', token)
+        .eq('email', email)
+        .maybeSingle()
+      if (lookupError) throw new Error(`respondent lookup failed: ${lookupError.message}`)
+      if (existing) {
+        await sendResumeLink({
+          token,
+          email,
+          companyName: status.token.company_name,
+          origin: new URL(req.url).origin,
+        })
+        return NextResponse.json({ ok: true, verify: true, email })
+      }
+    }
+
     const respondent = await upsertRespondent({
-      token: status.token.token,
-      email: body.email,
+      token,
+      email,
       name: body.name,
       role: body.role,
     })
+    const key = signedInAs === email ? null : await startSession(token, email)
 
-    const companyAnswers = await fetchCompanyAnswers(status.token.token)
-    const individualAnswers = await fetchIndividualAnswers(status.token.token, respondent.email)
+    const companyAnswers = await fetchCompanyAnswers(token)
+    const individualAnswers = await fetchIndividualAnswers(token, respondent.email)
 
-    return NextResponse.json({
+    const res = NextResponse.json({
       ok: true,
-      respondent,
+      respondent: { email: respondent.email, name: respondent.name, role: respondent.role },
       companyName: status.token.company_name,
       companyAnswers,
       individualAnswers,
     })
+    if (key) res.headers.append('set-cookie', sessionCookieHeader(token, key))
+    return res
   } catch (err) {
     console.error('[respondent] error', err)
     return NextResponse.json(

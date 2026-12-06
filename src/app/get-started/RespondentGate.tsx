@@ -25,6 +25,7 @@ export function RespondentGate({
   const [email, setEmail] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
 
   // Restore last identity from this browser (if the same person reopened the link).
   useEffect(() => {
@@ -39,11 +40,18 @@ export function RespondentGate({
     } catch {
       // ignore
     }
+    const resume = new URLSearchParams(window.location.search).get('resume')
+    if (resume === 'ok') {
+      setNotice('Your email is confirmed on this device. Check your details and press Start to pick up where you left off.')
+    } else if (resume === 'expired') {
+      setError('That link has expired or was already used. Enter your email again and we will send a new one.')
+    }
   }, [token])
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setError('')
+    setNotice('')
     const trimmedEmail = email.trim().toLowerCase()
     if (!name.trim() || !role.trim() || !trimmedEmail) {
       setError('Name, role, and email are all required.')
@@ -70,11 +78,14 @@ export function RespondentGate({
         const data = await res.json().catch(() => ({}))
         throw new Error(data.error || 'Could not register you for this survey.')
       }
-      const data = (await res.json()) as {
-        ok: true
-        companyAnswers: SurveyAnswers
-        individualAnswers: SurveyAnswers
-      }
+      const data = (await res.json()) as
+        | { ok: true; verify: true; email: string }
+        | {
+            ok: true
+            verify?: false
+            companyAnswers: SurveyAnswers
+            individualAnswers: SurveyAnswers
+          }
 
       try {
         window.localStorage.setItem(
@@ -83,6 +94,15 @@ export function RespondentGate({
         )
       } catch {
         // ignore
+      }
+
+      if (data.verify) {
+        // This email already has answers saved. To keep them private we
+        // only continue from a link sent to that inbox.
+        setNotice(
+          `Someone with ${data.email} has already started this survey. We emailed a link to that address. Open it on this device to continue. It expires in one hour.`,
+        )
+        return
       }
 
       onReady(
@@ -135,6 +155,15 @@ export function RespondentGate({
           type="email"
           helper="We use this to keep your answers separate from other people on your team and to follow up after submission."
         />
+
+        {notice && (
+          <div
+            role="status"
+            className="rounded-xl border border-[var(--color-line)] px-4 py-3 text-[13.5px] text-ink-2"
+          >
+            {notice}
+          </div>
+        )}
 
         {error && (
           <div

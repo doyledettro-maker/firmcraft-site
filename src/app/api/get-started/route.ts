@@ -9,6 +9,7 @@ import {
 } from '@/lib/survey-tokens'
 import { SURVEY_SECTIONS, answerKey } from '@/lib/survey'
 import { sendSubmissionEmail } from '@/lib/notify-submission'
+import { sessionEmail } from '@/lib/survey-session'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -58,6 +59,16 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: `Invitation ${status.reason}.` }, { status: 404 })
   }
   const token = status.token.token
+
+  // Identity comes from the session cookie, never the body.
+  const signedInAs = await sessionEmail(req, token)
+  if (!signedInAs || signedInAs !== body.respondentEmail.trim().toLowerCase()) {
+    return NextResponse.json(
+      { error: 'Your session for this survey has expired. Reload the page to continue.' },
+      { status: 403 },
+    )
+  }
+  body.respondentEmail = signedInAs
 
   // Flush every answer that came back in the final snapshot. Cheaper than a
   // diff and guarantees the email reflects exactly what the user saw.

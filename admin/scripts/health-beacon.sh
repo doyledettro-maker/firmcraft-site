@@ -11,7 +11,7 @@
 #   sudo install -d /opt/firmcraft
 #   sudo tee /opt/firmcraft/health-beacon.env >/dev/null <<'EOF'
 #   CLIENT_ID=<client uuid from the clients table>
-#   BEACON_TOKEN=<shared secret>
+#   BEACON_TOKEN=<this box's own token; its sha256 goes in client_beacon_tokens>
 #   # optional overrides:
 #   # ADMIN_URL=https://admin.firmcraft.ai
 #   # CONTAINER_NAME=hermes
@@ -20,6 +20,10 @@
 #   EOF
 #   sudo chmod 600 /opt/firmcraft/health-beacon.env
 #   ( crontab -l 2>/dev/null; echo '*/5 * * * * /opt/firmcraft/health-beacon.sh >> /var/log/firmcraft-beacon.log 2>&1' ) | crontab -
+#
+# Make the token on the box: `openssl rand -hex 32`. Store only its sha256
+# (`printf %s "$TOKEN" | sha256sum`) in public.client_beacon_tokens with this
+# box's CLIENT_ID. The admin rejects a token used for any other client.
 #
 # Config is read from (in order): this process's env, then the env file at
 # $BEACON_ENV_FILE (default /opt/firmcraft/health-beacon.env).

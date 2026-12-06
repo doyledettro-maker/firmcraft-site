@@ -5,6 +5,7 @@ import {
   saveIndividualAnswer,
   validateScopedQuestion,
 } from '@/lib/survey-tokens'
+import { sessionEmail } from '@/lib/survey-session'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -61,18 +62,27 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: `Invitation ${status.reason}.` }, { status: 404 })
     }
 
+    // Identity comes from the session cookie, never the body.
+    const signedInAs = await sessionEmail(req, status.token.token)
+    if (!signedInAs || signedInAs !== body.respondentEmail.trim().toLowerCase()) {
+      return NextResponse.json(
+        { error: 'Your session for this survey has expired. Reload the page to continue.' },
+        { status: 403 },
+      )
+    }
+
     if (body.scope === 'company') {
       await saveCompanyAnswer({
         token: status.token.token,
         sectionId: body.sectionId,
         questionId: body.questionId,
         answer: body.answer,
-        updatedByEmail: body.respondentEmail,
+        updatedByEmail: signedInAs,
       })
     } else {
       await saveIndividualAnswer({
         token: status.token.token,
-        respondentEmail: body.respondentEmail,
+        respondentEmail: signedInAs,
         sectionId: body.sectionId,
         questionId: body.questionId,
         answer: body.answer,

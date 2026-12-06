@@ -11,13 +11,15 @@ import {
 import type { OutboundRemote } from '@/lib/health-iocs'
 import { getClient } from '@/lib/db/clients'
 import { maybeAlertRed, noteRecovered } from '@/lib/health-alerts'
+import { authorizeBeacon } from '@/lib/beacon-auth'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 /**
  * Ingest a heartbeat from a client's VPS beacon (admin/scripts/health-beacon.sh).
- * Auth: `Authorization: Bearer <BEACON_TOKEN>`. Records the beacon, then fires a
+ * Auth: `Authorization: Bearer <token>`, the box's own token from
+ * client_beacon_tokens (or the legacy shared BEACON_TOKEN; see lib/beacon-auth). Records the beacon, then fires a
  * one-shot Resend alert if the client just went red.
  */
 function asNum(v: unknown): number | null {
@@ -86,13 +88,8 @@ function asOutboundRemotes(v: unknown): OutboundRemote[] | null {
 }
 
 export async function POST(req: Request) {
-  const expected = process.env.BEACON_TOKEN
-  if (!expected) {
-    return NextResponse.json({ error: 'BEACON_TOKEN not configured' }, { status: 503 })
-  }
-  const auth = req.headers.get('authorization') || ''
-  const token = auth.toLowerCase().startsWith('bearer ') ? auth.slice(7).trim() : ''
-  if (!token || token !== expected) {
+  const who = await authorizeBeacon(req)
+  if (!who.ok) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
@@ -112,6 +109,10 @@ export async function POST(req: Request) {
   const clientId = String(pick('client_id', 'clientId') ?? '').trim()
   if (!clientId) {
     return NextResponse.json({ error: 'client_id is required' }, { status: 400 })
+  }
+  // A per-client token can only report for its own client.
+  if (who.kind === 'client' && clientId !== who.clientId) {
+    return NextResponse.json({ error: 'Token does not match client_id' }, { status: 403 })
   }
 
   const extraRaw = pick('extra')

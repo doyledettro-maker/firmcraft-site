@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { auth, clerkClient } from '@clerk/nextjs/server'
+import { isStaffUser } from '@/lib/staff'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -9,7 +10,7 @@ export const dynamic = 'force-dynamic'
 // live in each Clerk user's private_metadata.employee_code; this route is the
 // admin panel's read/write surface for them.
 
-const CODE_RE = /^\d{4,6}$/
+const NEW_CODE_RE = /^\d{6}$/
 
 interface CodeUser {
   id: string
@@ -27,7 +28,9 @@ async function authorized(req: Request): Promise<boolean> {
   if (req.headers.get('x-tenant-slug')) return false
   try {
     const { userId } = await auth()
-    return Boolean(userId)
+    // Staff only: any other signed-in user could otherwise put a code on
+    // someone else's account and then sign in as them via /api/mobile/code-login.
+    return isStaffUser(userId)
   } catch {
     return false
   }
@@ -91,8 +94,18 @@ export async function PATCH(req: Request) {
   if (!userId) {
     return NextResponse.json({ error: 'userId is required' }, { status: 400 })
   }
-  if (code !== null && !CODE_RE.test(code)) {
-    return NextResponse.json({ error: 'Code must be 4–6 digits' }, { status: 400 })
+  // New codes must be 6 digits (1,000,000 combinations). Existing 4-digit
+  // codes still sign in (CODE_RE in code-login), but can no longer be issued.
+  if (code !== null && !NEW_CODE_RE.test(code)) {
+    return NextResponse.json({ error: 'Code must be 6 digits' }, { status: 400 })
+  }
+  // Staff accounts never get a code: a code is a low-entropy password, and a
+  // guessed staff code would open the back office.
+  if (code !== null && isStaffUser(userId)) {
+    return NextResponse.json(
+      { error: 'Firmcraft staff accounts cannot have an employee code' },
+      { status: 400 },
+    )
   }
 
   try {

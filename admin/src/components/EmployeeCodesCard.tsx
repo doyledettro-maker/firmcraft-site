@@ -11,7 +11,7 @@ interface CodeUser {
   code: string | null
 }
 
-const CODE_RE = /^\d{4,6}$/
+const CODE_RE = /^\d{6}$/
 
 export function EmployeeCodesCard() {
   const [users, setUsers] = useState<CodeUser[] | null>(null)
@@ -56,10 +56,12 @@ export function EmployeeCodesCard() {
   }
 
   function generateCode() {
-    // Random 4-digit code that isn't already on the roster. With a handful of
-    // techs in a 10k space, a few retries always succeed.
+    // Random 6-digit code that isn't already on the roster, from the browser's
+    // CSPRNG. With a handful of techs in a 1M space, a few retries always succeed.
     for (let i = 0; i < 50; i++) {
-      const candidate = String(Math.floor(Math.random() * 10000)).padStart(4, '0')
+      const buf = new Uint32Array(1)
+      crypto.getRandomValues(buf)
+      const candidate = String(buf[0] % 1_000_000).padStart(6, '0')
       if (!assignedCodes.has(candidate)) {
         setDraft(candidate)
         setRowError(null)
@@ -71,7 +73,7 @@ export function EmployeeCodesCard() {
   async function save(userId: string, code: string | null) {
     if (code !== null) {
       if (!CODE_RE.test(code)) {
-        setRowError('Code must be 4–6 digits.')
+        setRowError('Code must be 6 digits.')
         return
       }
       const taken = users?.find((u) => u.code === code && u.id !== userId)
@@ -107,7 +109,7 @@ export function EmployeeCodesCard() {
       <CardHeader>
         <CardTitle className="text-[18px]">Employee codes</CardTitle>
         <Hint>
-          Sign-in codes for the Firmcraft Work mobile app. Techs punch in a 4–6 digit code instead
+          Sign-in codes for the Firmcraft Work mobile app. Techs punch in a 6-digit code instead
           of email and password; codes are stored on each Clerk user and must be unique.
         </Hint>
       </CardHeader>
@@ -160,7 +162,7 @@ export function EmployeeCodesCard() {
                               if (e.key === 'Escape') cancelEdit()
                             }}
                             inputMode="numeric"
-                            placeholder="4–6 digits"
+                            placeholder="6 digits"
                             autoFocus
                             disabled={saving}
                             className="w-[120px] font-mono tracking-[0.2em] py-1.5"

@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
 import { clerkClient } from '@clerk/nextjs/server'
+import { getSupabaseAdmin, isSupabaseConfigured } from '@/lib/supabase'
+import { isStaffUser } from '@/lib/staff'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -15,7 +17,9 @@ export const dynamic = 'force-dynamic'
 // throttle below plus the fact that a valid code yields only a token that
 // Clerk itself still has to validate.
 
-const CODE_RE = /^\d{4,6}$/
+// 6 digits only. 4-digit codes were retired Dec 2026 (too easy to guess);
+// the mobile app's keypad already accepts up to 6.
+const CODE_RE = /^\d{6}$/
 const TOKEN_TTL_SECONDS = 60
 // Success and failure take at least this long, so response time doesn't
 // reveal whether a guessed code exists.
@@ -41,9 +45,8 @@ export function OPTIONS() {
 }
 
 // Sliding-window throttle. In-memory, so it's per serverless instance and
-// resets on cold start — best-effort, not a hard guarantee. Good enough while
-// the code space (4–6 digits) only has a handful of live codes; the durable
-// per-code lockout table is the documented v2 upgrade.
+// resets on cold start. It is the first, cheap layer; the durable limit below
+// is the real one.
 const WINDOW_MS = 60_000
 const MAX_PER_IP = 8
 const MAX_GLOBAL = 30
@@ -61,6 +64,78 @@ function throttled(ip: string): boolean {
   // Don't let the map grow unboundedly across a long-lived instance.
   if (attemptsByIp.size > 1000) attemptsByIp.clear()
   return false
+}
+
+// Durable limit, shared by every serverless instance: failed attempts are
+// recorded in public.code_login_attempts (migration 20261206000000) and
+// counted over a 15-minute window, per IP and across all IPs. If the table isn't there yet (migration not applied) the
+// route logs it and falls back to the in-memory throttle above.
+const DURABLE_WINDOW_MS = 15 * 60_000
+const DURABLE_MAX_FAILS_PER_IP = 10
+// High enough that a stranger can't lock every technician out by sending a
+// few bad codes; low enough to keep a distributed search to ~14k guesses/day
+// over 1,000,000 codes.
+const DURABLE_MAX_FAILS_GLOBAL = 150
+
+/**
+ * Record this attempt as a failure FIRST, then count, so a burst of
+ * concurrent requests can't all pass the check before any of them is written.
+ * Returns the row id (to mark success later) and whether the caller is over
+ * the limit. Fails open to the in-memory throttle if the table is missing.
+ */
+async function reserveAttempt(ip: string): Promise<{ id: number | null; throttled: boolean }> {
+  if (!isSupabaseConfigured()) return { id: null, throttled: false }
+  try {
+    const db = getSupabaseAdmin()
+    const inserted = await db
+      .from('code_login_attempts')
+      .insert({ ip, succeeded: false })
+      .select('id')
+      .single()
+    if (inserted.error) {
+      console.error('[code-login] durable throttle unavailable', inserted.error)
+      return { id: null, throttled: false }
+    }
+    const since = new Date(Date.now() - DURABLE_WINDOW_MS).toISOString()
+    const [global, perIp] = await Promise.all([
+      db
+        .from('code_login_attempts')
+        .select('id', { count: 'exact', head: true })
+        .eq('succeeded', false)
+        .gte('created_at', since),
+      db
+        .from('code_login_attempts')
+        .select('id', { count: 'exact', head: true })
+        .eq('succeeded', false)
+        .eq('ip', ip)
+        .gte('created_at', since),
+    ])
+    if (global.error || perIp.error) {
+      console.error('[code-login] durable throttle unavailable', global.error ?? perIp.error)
+      return { id: inserted.data.id as number, throttled: false }
+    }
+    // Counts include this attempt, hence ">".
+    const throttled =
+      (global.count ?? 0) > DURABLE_MAX_FAILS_GLOBAL ||
+      (perIp.count ?? 0) > DURABLE_MAX_FAILS_PER_IP
+    return { id: inserted.data.id as number, throttled }
+  } catch (err) {
+    console.error('[code-login] durable throttle unavailable', err)
+    return { id: null, throttled: false }
+  }
+}
+
+async function markSucceeded(id: number | null): Promise<void> {
+  if (id === null) return
+  try {
+    const { error } = await getSupabaseAdmin()
+      .from('code_login_attempts')
+      .update({ succeeded: true })
+      .eq('id', id)
+    if (error) console.error('[code-login] could not mark attempt succeeded', error)
+  } catch (err) {
+    console.error('[code-login] could not mark attempt succeeded', err)
+  }
 }
 
 async function findUserIdByCode(code: string): Promise<string | null> {
@@ -94,7 +169,11 @@ export async function POST(req: Request) {
   const ip =
     req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
   if (throttled(ip)) {
-    return respond({ error: 'Too many attempts. Wait a minute and try again.' }, 429)
+    return respond({ error: 'Too many attempts. Wait a few minutes and try again.' }, 429)
+  }
+  const attempt = await reserveAttempt(ip)
+  if (attempt.throttled) {
+    return respond({ error: 'Too many attempts. Wait a few minutes and try again.' }, 429)
   }
 
   let code = ''
@@ -107,10 +186,13 @@ export async function POST(req: Request) {
 
   try {
     const userId = CODE_RE.test(code) ? await findUserIdByCode(code) : null
-    if (!userId) {
+    // Staff accounts never sign in by code: a guessed code would otherwise open
+    // the back office. Treated exactly like an unknown code.
+    if (!userId || isStaffUser(userId)) {
       console.warn(`[code-login] rejected attempt from ${ip}`)
       return respond({ error: 'Code not recognized' }, 401)
     }
+    await markSucceeded(attempt.id)
 
     const client = await clerkClient()
     const token = await client.signInTokens.createSignInToken({

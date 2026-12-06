@@ -113,7 +113,7 @@ function ModePicker({
     <div className="flex flex-col gap-4">
       <div className="bg-white/60 border border-[var(--color-line)] rounded-[14px] px-5 py-4 max-w-[760px]">
         <p className="text-[14px] text-ink-2 leading-[1.55] m-0">
-          Hi <strong className="text-ink font-medium">{respondent.name}</strong> — you&apos;re
+          Hi <strong className="text-ink font-medium">{respondent.name}</strong>, you&apos;re
           filling this out for{' '}
           <strong className="text-ink font-medium">{companyName}</strong>. Pick whichever way
           suits you. You can switch between them anytime.
@@ -166,12 +166,12 @@ function ModePicker({
             Send me templates. <em>I&apos;ll fill them out.</em>
           </h2>
           <p className="text-[15px] text-ink-2 leading-[1.55] m-0">
-            Download two markdown files — one company-wide, one individual — fill them out in
+            Download two markdown files, one company-wide and one individual, and fill them out in
             VS Code, Obsidian, or hand them to ChatGPT. Upload them back when done.
           </p>
           <ul className="grid gap-1.5 text-[13.5px] text-muted m-0 p-0 list-none">
             <li>· Best if you want to share with the team or work offline</li>
-            <li>· Plain markdown — works with any AI tool</li>
+            <li>· Plain markdown that works with any AI tool</li>
             <li>· Upload either or both; switch back to chat any time</li>
           </ul>
           <span className="btn btn-ghost self-start mt-1">Download the templates →</span>
@@ -203,7 +203,7 @@ function SuccessCard({
         Your responses for <strong className="text-ink font-medium">{companyName}</strong> are in.
         A Firmcraft engineer will read every word and reach out within{' '}
         <strong className="text-ink font-medium">one business day</strong>. If anyone else from
-        your team still needs to fill this out, just share the same invitation link — their
+        your team still needs to fill this out, just share the same invitation link. Their
         individual answers are kept separate, and the company-wide sections you just answered
         will be pre-filled for them.
       </p>

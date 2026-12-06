@@ -147,7 +147,7 @@ export function ConversationalForm({
       {/* Sidebar */}
       <aside className="lg:sticky lg:top-24 lg:self-start">
         <div className="font-mono text-[11px] tracking-[0.16em] uppercase text-muted mb-3">
-          Sections — {section.number} of {SURVEY_SECTIONS.length}
+          Sections: {section.number} of {SURVEY_SECTIONS.length}
         </div>
         <ol className="grid gap-1.5 m-0 p-0 list-none">
           {SURVEY_SECTIONS.map((s, i) => {
@@ -208,7 +208,7 @@ export function ConversationalForm({
             onClick={onSwitchToMarkdown}
             className="text-[12.5px] font-mono tracking-[0.12em] uppercase text-muted hover:text-signal transition-colors text-left"
           >
-            📄 Use markdown templates instead
+            Use markdown templates instead
           </button>
           <button
             type="button"
@@ -218,7 +218,7 @@ export function ConversationalForm({
             ← Not you?
           </button>
           <span className="text-[11.5px] text-muted leading-[1.5] mt-2">
-            Your answers save as you go. Refresh the page anytime — your progress sticks.
+            Your answers save as you go. Refresh the page anytime; your progress sticks.
           </span>
         </div>
       </aside>
@@ -275,7 +275,7 @@ export function ConversationalForm({
           <AutoTextarea
             value={draft}
             onChange={setDraft}
-            placeholder={question.placeholder || 'Type your answer — paragraphs welcome.'}
+            placeholder={question.placeholder || 'Type your answer. Paragraphs welcome.'}
             onSubmit={handleSend}
           />
           {saveError && (
@@ -374,7 +374,7 @@ function buildTranscript(
     if (step.sectionIndex !== lastSectionEmitted) {
       items.push({
         kind: 'intro',
-        eyebrow: `Section ${section.number} of ${SURVEY_SECTIONS.length} — ${section.title}`,
+        eyebrow: `Section ${section.number} of ${SURVEY_SECTIONS.length}: ${section.title}`,
         text: section.intro,
         scope: section.scope,
       })
@@ -387,7 +387,7 @@ function buildTranscript(
         if (filledCount > 0 && i === stepIndex) {
           items.push({
             kind: 'note',
-            text: `Heads up — ${filledCount} of these ${section.questions.length} answers were already filled in by someone else from your team. Review and edit if anything needs updating.`,
+            text: `Heads up: ${filledCount} of these ${section.questions.length} answers were already filled in by someone else from your team. Review and edit if anything needs updating.`,
           })
         }
       }

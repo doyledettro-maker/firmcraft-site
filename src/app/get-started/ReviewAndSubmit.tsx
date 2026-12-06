@@ -243,7 +243,7 @@ function ReviewGroup({
                   <AutoTextarea
                     id={`a-${key}`}
                     value={answers[key] || ''}
-                    placeholder={q.placeholder || 'Your answer — paragraphs welcome.'}
+                    placeholder={q.placeholder || 'Your answer. Paragraphs welcome.'}
                     onChange={(v) => onUpdate(key, v)}
                   />
                 </div>

@@ -3,11 +3,11 @@ type Reason = 'missing' | 'unknown' | 'expired' | 'revoked'
 const COPY: Record<Reason, { headline: string; body: string }> = {
   missing: {
     headline: "You need an invitation link.",
-    body: "This survey is invitation-only. Your Firmcraft contact will send you a link that looks like firmcraft.ai/get-started?t=ust-… — open that to begin.",
+    body: "This survey is invitation-only. Your Firmcraft contact will send you a link that looks like firmcraft.ai/get-started?t=ust-…. Open that to begin.",
   },
   unknown: {
     headline: "We don't recognize that invitation.",
-    body: "The token in your URL doesn't match anything on our end. Double-check the link your Firmcraft contact sent — it might have been truncated by your email client.",
+    body: "The token in your URL doesn't match anything on our end. Double-check the link your Firmcraft contact sent; it might have been truncated by your email client.",
   },
   expired: {
     headline: "This invitation has expired.",

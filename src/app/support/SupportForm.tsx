@@ -13,7 +13,7 @@ const URGENCY_OPTIONS: {
   {
     value: 'general',
     label: 'General question',
-    description: 'No rush — info, ideas, or how-to.',
+    description: 'No rush: info, ideas, or how-to.',
     timeframe: '24 hours',
   },
   {
@@ -24,7 +24,7 @@ const URGENCY_OPTIONS: {
   },
   {
     value: 'urgent',
-    label: 'Urgent — business impact',
+    label: 'Urgent: business impact',
     description: "Operator is down, money or clients at stake.",
     timeframe: '1 hour',
   },

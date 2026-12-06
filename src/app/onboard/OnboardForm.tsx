@@ -894,7 +894,7 @@ function Step2({
             .map((m) => (
               <option key={m.id} value={m.id}>
                 {m.name.trim()}
-                {m.role.trim() ? ` — ${m.role.trim()}` : ''}
+                {m.role.trim() ? `, ${m.role.trim()}` : ''}
               </option>
             ))}
         </select>
@@ -1026,7 +1026,7 @@ function Step4({
             Top 5 tasks you&apos;d like to automate <span className="text-signal">*</span>
           </label>
           <p className="text-[13px] text-muted m-0">
-            Ranked 1–5, most important first. Plain English — &ldquo;send the weekly invoice
+            Ranked 1 to 5, most important first. Plain English, such as &ldquo;send the weekly invoice
             reminders,&rdquo; &ldquo;triage new patient intake,&rdquo; etc.
           </p>
         </div>
@@ -1244,7 +1244,7 @@ function Step5({
           onChange={(e) => update('notes', e.target.value)}
           rows={4}
           className={`${inputClass} resize-y min-h-[100px]`}
-          placeholder="Quirks, sensitivities, ongoing initiatives, recent incidents — anything that shapes how the operator should show up."
+          placeholder="Quirks, sensitivities, ongoing initiatives, recent incidents, anything that shapes how the operator should show up."
         />
       </Field>
     </div>
@@ -1275,7 +1275,7 @@ function Step6({
   return (
     <div className="flex flex-col gap-5">
       <p className="text-[14.5px] text-ink-2 leading-[1.55] m-0">
-        Optional. These help us configure your operator faster — org chart, process docs,
+        Optional. These help us configure your operator faster: org chart, process docs,
         commercial sheets, brand guidelines, anything else we should see. You can always add
         more later.
       </p>

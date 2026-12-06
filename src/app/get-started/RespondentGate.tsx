@@ -128,7 +128,7 @@ export function RespondentGate({
         <p className="text-[15px] leading-[1.6] text-ink-2 m-0 mt-3">
           You&apos;re filling this out on behalf of{' '}
           <strong className="text-ink font-medium">{companyName}</strong>. A few sections are
-          shared across everyone from your team — once anyone answers them, the rest of the team
+          shared across everyone from your team. Once anyone answers them, the rest of the team
           will see those answers pre-filled. The other sections are just for you.
         </p>
       </div>

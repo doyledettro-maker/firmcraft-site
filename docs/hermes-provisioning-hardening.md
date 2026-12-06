@@ -57,7 +57,8 @@ The beacon is the detection layer. It is **mandatory** on every managed VPS.
 - Install per the header in `admin/scripts/health-beacon.sh`:
   - `/opt/firmcraft/health-beacon.sh` (mode `0755`)
   - `/opt/firmcraft/health-beacon.env` (mode `600`) with `CLIENT_ID` +
-    `BEACON_TOKEN`
+    `BEACON_TOKEN` (the box's own token; never reuse one across boxes. Its
+    sha256 goes in `client_beacon_tokens` for that client)
   - cron: `*/5 * * * * /opt/firmcraft/health-beacon.sh >> /var/log/firmcraft-beacon.log 2>&1`
 - It needs standard tools only: `bash`, `docker`, `ss` (or `netstat`),
   `sha256sum`, `/proc`, `curl`.

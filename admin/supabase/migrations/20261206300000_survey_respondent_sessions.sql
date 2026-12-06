@@ -12,13 +12,18 @@ alter table if exists public.survey_respondents
   add column if not exists resume_key_hash text,
   add column if not exists resume_expires_at timestamptz;
 
-create index if not exists survey_respondents_session_key_idx
-  on public.survey_respondents (session_key_hash)
-  where session_key_hash is not null;
-
-create index if not exists survey_respondents_resume_key_idx
-  on public.survey_respondents (resume_key_hash)
-  where resume_key_hash is not null;
+-- Indexes only where the table exists (it is absent in some databases).
+do $$
+begin
+  if to_regclass('public.survey_respondents') is not null then
+    create index if not exists survey_respondents_session_key_idx
+      on public.survey_respondents (session_key_hash)
+      where session_key_hash is not null;
+    create index if not exists survey_respondents_resume_key_idx
+      on public.survey_respondents (resume_key_hash)
+      where resume_key_hash is not null;
+  end if;
+end $$;
 
 -- Keep the survey tables closed to the anon/authenticated keys, in case a
 -- database that holds them missed the Dec 6 RLS migration.

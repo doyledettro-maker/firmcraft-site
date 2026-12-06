@@ -187,7 +187,7 @@ export function MarkdownForm({
           Download the <em>templates.</em>
         </h3>
         <p className="text-[14.5px] text-ink-2 leading-[1.55] m-0">
-          Two scoped files — fill them in your editor of choice (or hand them to ChatGPT / Claude
+          Two scoped files. Fill them in your editor of choice (or hand them to ChatGPT / Claude
           for a draft). Both work standalone; you can do company first and individual later, or
           split them across your team.
         </p>
@@ -206,7 +206,7 @@ export function MarkdownForm({
         <p className="text-[12.5px] text-muted leading-[1.5] m-0">
           Each template includes instructions for AI agents, so you can hand it to Claude, ChatGPT,
           or any other model and have it draft the answers for you. The YAML front matter tells
-          us which scope the file is — don&apos;t edit those lines.
+          us which scope the file is, so don&apos;t edit those lines.
         </p>
       </div>
 
@@ -265,7 +265,7 @@ export function MarkdownForm({
             Drop the file here, <em>or click to browse.</em>
           </p>
           <p className="text-[12.5px] text-muted m-0 mb-4">
-            .md files only. Either scope works — we&apos;ll detect which one.
+            .md files only. Either scope works; we&apos;ll detect which one.
           </p>
           <button
             type="button"
@@ -472,7 +472,7 @@ function ImportPreview({
         <p className="text-[13.5px] text-ink-2 leading-[1.55] m-0 mt-1">{scopeNote}</p>
         {!detectedFromFrontMatter && (
           <p className="text-[12px] text-muted leading-[1.5] m-0 mt-2">
-            Inferred from the file&apos;s contents — no <code>scope:</code> line in the front
+            Inferred from the file&apos;s contents; there is no <code>scope:</code> line in the front
             matter. If that&apos;s wrong, edit the front matter to add <code>scope: company</code>{' '}
             or <code>scope: individual</code> and re-upload.
           </p>

@@ -7,7 +7,7 @@ import { OnboardForm } from './OnboardForm'
 export const metadata: Metadata = {
   title: 'Onboarding',
   description:
-    'Tell us about your business, your team, and the work you want your Firmcraft AI operator to pick up. Six quick steps — about 10 minutes.',
+    'Tell us about your business, your team, and the work you want your Firmcraft AI operator to pick up. Six quick steps, about 10 minutes.',
 }
 
 export default function OnboardPage() {
@@ -40,11 +40,11 @@ export default function OnboardPage() {
             Tell us about your <em>business.</em>
           </h1>
           <p className="text-[18px] leading-[1.55] text-ink-2 max-w-[640px] m-0 mb-2">
-            Six quick steps — about 10 minutes. We use this to scope your operator,
+            Six quick steps, about 10 minutes. We use this to scope your operator,
             write the playbooks, and have something running by the end of week one.
           </p>
           <p className="text-[13.5px] text-muted leading-[1.5] max-w-[640px] m-0 mb-8">
-            Filling this out before our discovery call is great — but if you&apos;d
+            Filling this out before our discovery call is great, but if you&apos;d
             rather walk through it together, just{' '}
             <a
               href="/contact"

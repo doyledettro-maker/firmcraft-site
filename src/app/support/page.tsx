@@ -10,7 +10,7 @@ export const metadata: Metadata = withShare({
   title: 'Support',
   alternates: { canonical: '/support' },
   description:
-    'Get help with your Firmcraft AI operator — system status, common questions, and a direct line to our team.',
+    'Get help with your Firmcraft AI operator: system status, common questions, and a direct line to our team.',
 })
 
 const FAQ: { q: React.ReactNode; a: React.ReactNode }[] = [
@@ -18,7 +18,7 @@ const FAQ: { q: React.ReactNode; a: React.ReactNode }[] = [
     q: <>How do I talk to my operator?</>,
     a: (
       <>
-        Your operator lives on the channel we configured during onboarding — usually Microsoft Teams
+        Your operator lives on the channel we configured during onboarding, usually Microsoft Teams
         or Slack, occasionally email or SMS. Mention it by name (or post in its dedicated channel)
         and write what you want in plain English. No commands to memorize, no syntax. It will ask
         clarifying questions when it needs them and confirm before doing anything irreversible.
@@ -67,8 +67,8 @@ const FAQ: { q: React.ReactNode; a: React.ReactNode }[] = [
     q: <>Can my operator access my files and tools?</>,
     a: (
       <>
-        Only what you explicitly authorized during onboarding. Each integration — your PMS,
-        accounting system, document store, calendar, email — is connected with its own credentials,
+        Only what you explicitly authorized during onboarding. Each integration (your PMS,
+        accounting system, document store, calendar, email) is connected with its own credentials,
         scoped to specific actions, and revocable from your end at any time. Nothing is added later
         without your written approval.
       </>
@@ -81,7 +81,7 @@ const FAQ: { q: React.ReactNode; a: React.ReactNode }[] = [
         Enterprise-grade by default: encrypted at rest (AES-256) and in transit (TLS 1.3), per-firm
         deployment so your data never crosses with another client&apos;s, and a full audit log of
         every read, write, and send. We never train models on your data, and the runtime is built
-        on Hermes Agent — an MIT-licensed open-source platform — so you have no vendor lock-in. See
+        on Hermes Agent, an MIT-licensed open-source platform, so you have no vendor lock-in. See
         our{' '}
         <Link href="/security" className="text-signal hover:underline underline-offset-[3px]">
           security page
@@ -142,7 +142,7 @@ export default function SupportPage() {
               </h2>
             </div>
             <p className="text-base text-ink-2 leading-[1.55] m-0 max-w-[560px]">
-              If your question isn&apos;t here — or the answer raises a follow-up — drop a note in
+              If your question isn&apos;t here, or the answer raises a follow-up, drop a note in
               the form below. Doyle reads every one personally.
             </p>
           </div>
@@ -184,7 +184,7 @@ export default function SupportPage() {
                 Tell us what you <em>need.</em>
               </h2>
               <p className="text-[16.5px] leading-[1.55] text-ink-2 m-0 mb-6 max-w-[440px]">
-                Pick the urgency that matches your situation — we&apos;ll respond on that clock.
+                Pick the urgency that matches your situation; we&apos;ll respond on that clock.
                 Urgent requests page Doyle directly.
               </p>
               <ul className="list-none p-0 m-0 flex flex-col gap-2 text-sm text-ink-2 leading-[1.5]">

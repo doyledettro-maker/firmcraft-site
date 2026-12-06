@@ -73,7 +73,7 @@ export default async function GetStartedPage({
           <p className="text-[18px] leading-[1.55] text-ink-2 max-w-[640px] m-0 mb-2">
             {status.ok
               ? 'Ten short sections. Some are shared across your team, some are just for you. We use this to scope your operator and have something running by the end of week one.'
-              : 'This survey is invitation-only — each company gets a unique link from Firmcraft.'}
+              : 'This survey is invitation-only. Each company gets a unique link from Firmcraft.'}
           </p>
         </div>
       </section>

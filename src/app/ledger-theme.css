@@ -95,7 +95,7 @@ body { font-feature-settings: normal; }
 .cta-end { border-radius: 0; border: 1px solid var(--lg-rule); border-top: 2px solid var(--lg-ink); }
 
 /* Buttons: square, deep green. */
-.btn { border-radius: 3px; font-weight: 600; }
+.btn { border-radius: 3px; font-weight: 600; white-space: nowrap; }
 .btn.lg, .btn-lg, .btn.sm { border-radius: 3px; }
 .btn.primary, .btn-primary, .btn.navy {
   background: var(--lg-green-deep);
@@ -128,13 +128,14 @@ body { font-feature-settings: normal; }
 .lh-brand b { font-family: var(--font-display); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
 .lh-right { display: flex; align-items: center; gap: 24px; }
 .lh-links { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; font-size: 15px; }
-.lh-links a { color: var(--lg-ink-2); text-decoration: none; padding: 6px 0; position: relative; }
+.lh-links a { color: var(--lg-ink-2); text-decoration: none; padding: 6px 0; position: relative; white-space: nowrap; }
 .lh-links a:hover { color: var(--lg-ink); }
 .lh-links a[aria-current="page"] { color: var(--lg-ink); font-weight: 600; }
 .lh-links a[aria-current="page"]::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--lg-green);
 }
 .lh-btn {
+  white-space: nowrap;
   display: inline-flex; align-items: center; justify-content: center;
   font-family: var(--font-sans); font-weight: 600; font-size: 15px;
   padding: 10px 16px; border-radius: 3px; text-decoration: none;

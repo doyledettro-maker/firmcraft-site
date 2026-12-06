@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 }
 
 // Change this date whenever the homepage copy changes.
-const UPDATED = { iso: '2026-12-03', label: 'December 3, 2026' }
+const UPDATED = { iso: '2026-12-06', label: 'December 6, 2026' }
 
 const CONTINUITY_SHORT = 'Documentation, source and your own admin access ship with every system.'
 
@@ -88,9 +88,8 @@ export default function HomePage() {
                   AI that shows up in the <span className="fl-uline">P&amp;L.</span>
                 </h1>
                 <p className="fl-lede">
-                  For the CFO, controller and leadership team: AI and business software selected,
-                  implemented and run inside your ERP and finance stack, from a measured baseline,
-                  by a principal trained in public accounting.
+                  AI and business software, implemented and run inside your ERP and finance stack
+                  from a measured baseline.
                 </p>
                 <div className="fl-ctas">
                   <a className="fl-btn fl-primary" href="/diagnostic" data-cta>
@@ -101,8 +100,9 @@ export default function HomePage() {
                   </a>
                 </div>
                 <p className="fl-for">
-                  For <a href="#doors">CFOs and controllers</a> and{' '}
-                  <a href="#pe">private equity operating partners</a>.
+                  For <a href="#diagnostic">CFOs and controllers</a> and{' '}
+                  <a href="#pe">private equity operating partners</a>. Smaller business?{' '}
+                  <Link href="/for-small-business">See Firmcraft for small business</Link>.
                 </p>
               </div>
 
@@ -136,44 +136,9 @@ export default function HomePage() {
                   <b>150-country ERP program</b>
                   <span className="fl-d">Senior finance architect</span>
                 </div>
-                <div className="fl-cell">
-                  <span className="fl-num">20+ years</span>
-                  <b>ERP and finance systems</b>
-                  <span className="fl-d">From owner-led businesses to multinationals</span>
-                </div>
               </div>
             </div>
           </div>
-
-          <section className="fl-block" id="doors" style={{ paddingTop: 8 }}>
-            <div className="fl-wrap">
-              <div className="fl-block-head">
-                <h2>Start where you sit.</h2>
-              </div>
-              <div className="fl-doors">
-                <article className="fl-door">
-                  <span className="fl-label">Mid-market companies on an ERP</span>
-                  <h3>&ldquo;I need AI I can defend to an auditor.&rdquo;</h3>
-                  <p>Automation on your ERP and finance stack, with approvals, logs and a measured baseline.</p>
-                  <a className="fl-link" href="#controls">
-                    See the controls
-                  </a>
-                </article>
-                <article className="fl-door">
-                  <span className="fl-label">PE operating partners</span>
-                  <h3>&ldquo;Every portfolio company is doing this differently.&rdquo;</h3>
-                  <p>One comparable review of AI cost, exposure and opportunity.</p>
-                  <a className="fl-link" href="#pe">
-                    See the portfolio review
-                  </a>
-                </article>
-              </div>
-              <p className="fl-for">
-                Run a smaller, owner-led business? Firmcraft offers a separate managed service for
-                you: <Link href="/for-small-business">Firmcraft for small business</Link>.
-              </p>
-            </div>
-          </section>
 
           <section className="fl-block" id="diagnostic" style={{ paddingTop: 0 }}>
             <div className="fl-wrap fl-diag">
@@ -287,33 +252,13 @@ export default function HomePage() {
             </div>
           </section>
 
-          <section className="fl-block" id="results" style={{ paddingTop: 0 }}>
-            <div className="fl-wrap">
-              <div className="fl-block-head">
-                <h2>What the founder is building.</h2>
-              </div>
-              <div className="fl-results">
-                <article className="fl-case fl-feature">
-                  <span className="fl-tag">Being built as CTO, in a regulated industry</span>
-                  <h3>AI-PSM</h3>
-                  <p>
-                    Agentic AI for refinery process safety: deterministic rules, approval by a
-                    qualified person, and a full audit trail.
-                  </p>
-                  <Link className="fl-link" href="/work">
-                    See selected work
-                  </Link>
-                </article>
-              </div>
-            </div>
-          </section>
-
           <section className="fl-block" id="services" style={{ paddingTop: 0 }}>
             <div className="fl-wrap">
               <div className="fl-block-head">
-                <h2>Four accounts, one principal.</h2>
+                <h2>Four services, one set of controls.</h2>
                 <p>The person who scopes the work builds it and stays to run it.</p>
               </div>
+              <div className="fl-controls">
               <div className="fl-coa">
                 <div className="fl-coa-row">
                   <span className="fl-num">1000</span>
@@ -347,17 +292,7 @@ export default function HomePage() {
                   </p>
                 </div>
               </div>
-            </div>
-          </section>
-
-          <section className="fl-block" id="controls" style={{ paddingTop: 0 }}>
-            <div className="fl-wrap">
-              <div className="fl-block-head">
-                <h2>Controls, built into account 3000.</h2>
-                <p>Where data goes, who approved it, and what is logged.</p>
-              </div>
-              <div className="fl-controls">
-                <figure className="fl-diagram-card">
+              <figure className="fl-diagram-card">
                   <svg
                     className="fl-diagram fl-d"
                     viewBox="0 0 440 484"
@@ -423,33 +358,10 @@ export default function HomePage() {
                     <text className="fl-dg-s" x="174" y="492" textAnchor="middle">only by your agreement</text>
                   </svg>
                   <figcaption>
-                    The double rule marks your environment. One gate leads out, shut unless you
-                    open it.
+                    Data stays in your environment, a person approves what matters, and every
+                    action is logged. {CONTINUITY_SHORT}
                   </figcaption>
                 </figure>
-                <div className="fl-subs">
-                  <div className="fl-sub">
-                    <span className="fl-acct">3100</span>
-                    <h3>Data location</h3>
-                    <p>Models run in your environment or on a dedicated server Firmcraft manages.</p>
-                  </div>
-                  <div className="fl-sub">
-                    <span className="fl-acct">3200</span>
-                    <h3>Approval</h3>
-                    <p>A person approves what matters.</p>
-                  </div>
-                  <div className="fl-sub">
-                    <span className="fl-acct">3300</span>
-                    <h3>Logging</h3>
-                    <p>Every action is recorded: what ran and who approved it.</p>
-                  </div>
-                  {/* PROPOSED COPY, awaiting Doyle's OK: continuity line. */}
-                  <div className="fl-sub" data-proposed-copy="continuity line, awaiting Doyle's OK">
-                    <span className="fl-acct">3400</span>
-                    <h3>Continuity</h3>
-                    <p>{CONTINUITY_SHORT}</p>
-                  </div>
-                </div>
               </div>
             </div>
           </section>
@@ -479,7 +391,6 @@ export default function HomePage() {
                   <b>One principal</b>
                   <span>
                     The same person across every company, so lessons carry from one to the next.
-                    Continuity is covered in control 3400.
                   </span>
                 </li>
               </ul>
@@ -554,34 +465,16 @@ export default function HomePage() {
                   to multinationals. He founded Firmcraft to bring that discipline to AI, and builds
                   and runs its infrastructure himself.
                 </p>
-                <div className="fl-tl">
-                  <div>
-                    <span className="fl-num">1997</span>
-                    <span>Arthur Andersen, Chicago</span>
-                  </div>
-                  <div>
-                    <span className="fl-num">2002</span>
-                    <span>Co-founded a software company and grew it from four people to sixty</span>
-                  </div>
-                  <div>
-                    <span className="fl-num">2007 to 2012</span>
-                    <span>
-                      ERP and finance systems for an offshore energy group; interim global
-                      controller of its public parent
-                    </span>
-                  </div>
-                  <div>
-                    <span className="fl-num">2012 to 2015</span>
-                    <span>Senior finance architect, global ERP program across 150 countries</span>
-                  </div>
-                  <div>
-                    <span className="fl-num">Today</span>
-                    <span>Firmcraft; CTO of AI-PSM; founder of Predictium</span>
-                  </div>
-                </div>
+                <p className="fl-bio" style={{ marginTop: 14 }}>
+                  He is also building AI-PSM as its CTO: agentic AI for refinery process safety,
+                  with deterministic rules, approval by a qualified person and a full audit trail.
+                </p>
                 <p style={{ marginTop: 18 }}>
                   <Link className="fl-link" href="/about">
                     Full background
+                  </Link>{' '}
+                  <Link className="fl-link" href="/work" style={{ marginLeft: 18 }}>
+                    Selected work
                   </Link>
                 </p>
               </div>

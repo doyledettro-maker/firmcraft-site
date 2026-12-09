@@ -4,6 +4,8 @@ import { MobileMenu } from '@/components/MobileMenu'
 import { SiteFooter } from '@/components/SiteFooter'
 import { BookingBar } from '@/components/home/BookingBar'
 import { FirmcraftLogotype } from '@/components/home/FirmcraftLogotype'
+import { JsonLd } from '@/components/JsonLd'
+import { WEBSITE_JSONLD } from '@/lib/structured-data'
 import './home-ledger.css'
 
 /*
@@ -57,6 +59,7 @@ const MOBILE_NAV = [
 export default function HomePage() {
   return (
     <div className="fl-page">
+      <JsonLd data={WEBSITE_JSONLD} />
       <div className="fl-shell">
         <header className="fl-wrap">
           <nav className="fl-nav" aria-label="Primary">

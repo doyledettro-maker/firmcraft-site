@@ -6,6 +6,13 @@
 
 const BASE = 'https://firmcraft.ai'
 export const ORG_ID = `${BASE}/#organization`
+export const WEBSITE_ID = `${BASE}/#website`
+const FOUNDER_ID = `${BASE}/about#doyle-dettro`
+
+// Profiles Firmcraft owns. sameAs is how search engines and AI assistants tie the name
+// "Firmcraft" to this one company. Add each profile once it is public: Google Business
+// Profile (after verification), Clutch, G2, Bing Places, Crunchbase.
+const SAME_AS = ['https://www.linkedin.com/company/firmcraft-ai/']
 
 export const ORG_JSONLD = {
   '@context': 'https://schema.org',
@@ -14,7 +21,17 @@ export const ORG_JSONLD = {
   '@id': ORG_ID,
   name: 'Firmcraft',
   url: BASE,
-  logo: `${BASE}/opengraph-image`,
+  // Square, at least 112px, readable on white (Google's logo guidance).
+  logo: {
+    '@type': 'ImageObject',
+    '@id': `${BASE}/#logo`,
+    url: `${BASE}/logo.png`,
+    contentUrl: `${BASE}/logo.png`,
+    width: 512,
+    height: 512,
+    caption: 'Firmcraft',
+  },
+  image: { '@id': `${BASE}/#logo` },
   description:
     'Firmcraft provides AI and business software implementation for mid-market companies running an ERP: it advises on strategy, implements what the strategy requires, and manages it on an ongoing basis. It also works with private equity portfolios and runs a separate managed service for small businesses.',
   telephone: '+1-217-303-8319',
@@ -36,10 +53,20 @@ export const ORG_JSONLD = {
     'workflow automation',
     'AI implementation for consulting firms',
   ],
-  sameAs: [
-    'https://www.linkedin.com/company/firmcraft-ai/',
-    // Add as created: Clutch profile, Google Business Profile, Crunchbase, Wikidata.
-  ],
+  founder: { '@type': 'Person', '@id': FOUNDER_ID, name: 'Doyle Dettro', url: `${BASE}/about` },
+  sameAs: SAME_AS,
+}
+
+/** Homepage only: names the site and ties it to the organization. No SearchAction,
+ * since the site has no search page. */
+export const WEBSITE_JSONLD = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': WEBSITE_ID,
+  name: 'Firmcraft',
+  url: `${BASE}/`,
+  inLanguage: 'en-US',
+  publisher: { '@id': ORG_ID },
 }
 
 export function serviceJsonLd(opts: {
@@ -87,7 +114,7 @@ export function faqJsonLd(items: { q: string; a: string }[]) {
 export const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  '@id': `${BASE}/about#doyle-dettro`,
+  '@id': FOUNDER_ID,
   name: 'Doyle Dettro',
   url: `${BASE}/about`,
   image: `${BASE}/founder/doyle.jpg`,

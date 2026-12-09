@@ -23,7 +23,7 @@ const parts = [
     body: [
       'A deployment depends on one or more models, and the providers of those models change them on their own schedules. Models are retired on published timetables, in some cases with as little as two months’ notice. A newer model can cost more or less to run, respond differently to the same instructions, and perform better on some tasks and worse on others.',
       'Firmcraft keeps a record of the models each deployment depends on and the dates by which each must be replaced. A candidate replacement is tested against the client’s own evaluation cases before any change is made, and the change is completed before a retirement date arrives. Model access is routed through a single point with a budget set for each client, so that a model can be changed in one place and usage can be measured.',
-      'Deployments are not tied to a single model provider. Where an open-source model suits the work, it can be run in the client’s own environment.',
+      'Deployments are not tied to a single model provider. Open-weight models can be run in the client’s own environment. Firmcraft recommends one only where it meets the quality the work requires, measured on the client’s own evaluation cases, and states plainly where it falls short of the leading hosted models.',
     ],
   },
   {
@@ -70,7 +70,7 @@ const faq = [
   },
   {
     q: 'Is Firmcraft tied to a single model provider?',
-    a: 'No. Deployments are designed so that the model can be changed without rebuilding the system, and open-source models are used where they suit the work.',
+    a: 'No. Deployments are designed so that the model can be changed without rebuilding the system, and open-weight models are used where they meet the quality the work requires.',
   },
   {
     q: 'What do managed services include?',

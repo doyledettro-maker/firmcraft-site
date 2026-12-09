@@ -279,7 +279,7 @@ export default function HomePage() {
                   <h3>
                     <Link href="/sovereignty">Private infrastructure</Link>
                   </h3>
-                  <p>Open-source models in your environment. Your data stays where you decide.</p>
+                  <p>Private models in your environment, leading hosted models only where you allow them. Your data stays where you decide.</p>
                 </div>
                 <div className="fl-coa-row">
                   <span className="fl-num">4000</span>

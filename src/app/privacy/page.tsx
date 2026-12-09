@@ -19,7 +19,7 @@ const SECTIONS: { h: string; body: React.ReactNode }[] = [
         Springfield, Illinois area, serving businesses across the globe. This policy covers the firmcraft.ai
         website. Data handling inside client deployments is governed by each client&apos;s
         services agreement and, where applicable, a Data Processing Agreement or Business
-        Associate Agreement. See our <a href="/security">Security &amp; sovereignty</a> page.
+        Associate Agreement. See our <a href="/sovereignty">Security &amp; sovereignty</a> page.
       </p>
     ),
   },

@@ -6,7 +6,7 @@ const nextConfig = {
       {
         source: '/onboard',
         destination: '/get-started',
-        permanent: true,
+        statusCode: 301,
       },
       {
         source: '/how-it-works',

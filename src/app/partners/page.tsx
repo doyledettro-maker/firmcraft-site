@@ -67,7 +67,7 @@ const faq = [
   },
   {
     q: 'How are model costs and dependence on AI vendors handled?',
-    a: 'Deployments are not tied to a single model provider, and open-source foundations are used where they suit the work. Usage costs are tracked for each client against an agreed budget and reported with the results.',
+    a: 'Deployments are not tied to a single model provider, and open-weight models are used where they meet the quality the work requires. Usage costs are tracked for each client against an agreed budget and reported with the results.',
   },
   {
     q: 'How does a partnership begin?',

@@ -20,12 +20,12 @@ const sections = [
   {
     title: 'When hosted services are appropriate',
     body:
-      'There are tasks for which a hosted model is the better tool, and Firmcraft will recommend one where that is the case. Where it does, three conditions apply. The decision is made explicitly and recorded, rather than arrived at because it was the simpler path to build. The data handling terms are reviewed and found acceptable by the client. And the categories of data involved are agreed in advance rather than determined during implementation.',
+      'The models that can run inside a client’s environment today trail the leading hosted models, most of all on work that takes many steps. For that reason most deployments are split: work involving restricted data runs on a private model in the client’s environment, and other work runs on a leading hosted model under terms that prevent the provider from keeping it. Where a hosted model is used, three conditions apply. The decision is made explicitly and recorded, rather than arrived at because it was the simpler path to build. The data handling terms are reviewed and found acceptable by the client. And the categories of data involved are agreed in advance rather than determined during implementation.',
   },
   {
     title: 'What clients own',
     body: [
-      'Firmcraft deploys an open-source foundation, licensed under Apache 2.0, when a self-hosted and client-owned configuration is the appropriate answer. Where that applies, the client owns the deployment. Firmcraft maintains it under the managed services relationship, but the client is not dependent on that relationship continuing in order to keep operating.',
+      'Firmcraft deploys open-source agent software and open-weight models, each reviewed for its licence terms, when a self-hosted and client-owned configuration is the appropriate answer. Where that applies, the client owns the deployment. Firmcraft maintains it under the managed services relationship, but the client is not dependent on that relationship continuing in order to keep operating.',
       <>
         Ownership of software that Firmcraft builds for a client, including what is delivered and
         how the client can operate and change it independently, is described in{' '}

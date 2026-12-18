@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   title: 'Get started',
   description:
     'Tell us about your business so we can scope your AI operator. Token-gated onboarding survey.',
+  // Invitation-only survey. noindex (not a robots.txt block) is what keeps a linked URL
+  // out of search results, so crawlers are allowed to fetch it and see this.
+  robots: { index: false, follow: false },
 }
 
 type SearchParams = { t?: string }

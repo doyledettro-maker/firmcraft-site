@@ -9,6 +9,8 @@ import { SupportForm } from './SupportForm'
 export const metadata: Metadata = withShare({
   title: 'Support',
   alternates: { canonical: '/support' },
+  // For existing clients only, so kept out of search results (links still followed).
+  robots: { index: false, follow: true },
   description:
     'Get help with your Firmcraft AI operator: system status, common questions, and a direct line to our team.',
 })
@@ -83,7 +85,7 @@ const FAQ: { q: React.ReactNode; a: React.ReactNode }[] = [
         every read, write, and send. We never train models on your data, and the runtime is built
         on Hermes Agent, an MIT-licensed open-source platform, so you have no vendor lock-in. See
         our{' '}
-        <Link href="/security" className="text-signal hover:underline underline-offset-[3px]">
+        <Link href="/sovereignty" className="text-signal hover:underline underline-offset-[3px]">
           security page
         </Link>{' '}
         for the full posture.

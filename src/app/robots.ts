@@ -23,8 +23,9 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        // Form plumbing and token-gated onboarding — no crawl value.
-        disallow: ['/api/', '/get-started'],
+        // Form plumbing. /get-started is not blocked here: it carries noindex, which
+        // crawlers can only see if they are allowed to fetch it.
+        disallow: ['/api/'],
       },
       ...AI_CRAWLERS.map((userAgent) => ({ userAgent, allow: '/' })),
     ],

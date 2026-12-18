@@ -78,6 +78,21 @@ export default async function AnalyticsPage() {
         </div>
       </Card>
 
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <RankedList
+          title="Channels"
+          eyebrow="Where visits come from"
+          rows={summary.channels.map((c) => ({ label: c.channel, count: c.views }))}
+          empty="No views yet."
+        />
+        <RankedList
+          title="AI assistants"
+          eyebrow="ChatGPT, Perplexity, Copilot, Gemini, Claude"
+          rows={summary.aiSources.map((r) => ({ label: r.referrer, count: r.views }))}
+          empty="No visits from AI assistants yet. Many AI answers send no click, so compare with the weekly citation report."
+        />
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <RankedList
           title="Top pages"
